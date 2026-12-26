@@ -9,8 +9,8 @@
       "sha256": "cf43e104747363a11a58f1d9d836c7ab794182c86a29cd39320c886575040cd1"
     },
     "README.md": {
-      "bytes": 14075,
-      "sha256": "4a8d4ddd11cfff9d5e770799c8aef82509de5b5af8e17ef6a6906a2b4c504845"
+      "bytes": 14303,
+      "sha256": "53e543e5fca43453a104c1c3162c11287facd2a11c48c67f4dfa7991d2466383"
     },
     "cr_source/BUILD.linux": {
       "bytes": 1087,
@@ -5821,8 +5821,8 @@
       "sha256": "55e532a5d38fcecff206c136d1a73e51dda29d0676f1f93c50937a0b46041acb"
     },
     "docs/GITHUB_README.md": {
-      "bytes": 14075,
-      "sha256": "4a8d4ddd11cfff9d5e770799c8aef82509de5b5af8e17ef6a6906a2b4c504845"
+      "bytes": 14303,
+      "sha256": "53e543e5fca43453a104c1c3162c11287facd2a11c48c67f4dfa7991d2466383"
     },
     "docs/IMPLEMENTATION_STATUS.md": {
       "bytes": 5886,
@@ -6505,8 +6505,8 @@
       "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
     },
     "planet-port/patches/linux-to-browser.patch": {
-      "bytes": 967401,
-      "sha256": "2a411536c7a89e4ffb7993a9eb7e15b5062335b750e392e367e17fa850475247"
+      "bytes": 977936,
+      "sha256": "3be160329cd52c1fc94935ddb70bd78b56cee7e20c78e38cd626c0e7f1638489"
     },
     "planet-port/scripts/build.py": {
       "bytes": 2744,
@@ -6529,16 +6529,16 @@
       "sha256": "497e8a4a08042cf5b7ae2f87dbed88d109bb9f3aa6ed39940006edd40f15852e"
     },
     "planet-port/shell/game.js": {
-      "bytes": 9950,
-      "sha256": "cf444e5cfb29e6a7e6b9c4ad98643ca6a2088989641a90cf2c6153a13211033c"
+      "bytes": 10449,
+      "sha256": "b74dabf1fc583a18e15cbd20fe373b8f98a01f84d543198e58e86a4bbdf96d49"
     },
     "planet-port/shell/index.html": {
-      "bytes": 3908,
-      "sha256": "1a7b1bd2e23efe3a73386b4aebffc6da8b133e28b829392b71c3467dc372808b"
+      "bytes": 3911,
+      "sha256": "7d0b91bc1d5844269890adacf15500f7d9ad35627a7d47ba856eda5760cfe66b"
     },
     "planet-port/source-manifest.json": {
       "bytes": 65893,
-      "sha256": "c4c0f0060d12d050878fdb0682f34d9fe7a415e9a49040618a552f7dd48ac42f"
+      "sha256": "8824da86a4ee93a2aa3fab44146939e7eb01e409119419b69fb459591ee666f2"
     },
     "planet-port/source/engine/inc/C4Application.h": {
       "bytes": 546,
@@ -7025,8 +7025,8 @@
       "sha256": "5bf910b192cc57349a74b761a7d8b77f0b7a55c5a12f324d9fe38314db90a295"
     },
     "planet-port/source/engine/src/C4Browser.cpp": {
-      "bytes": 7154,
-      "sha256": "876e8b5812bcf2267dbf44ac832cde576be2dcd8128f9fba21078b28844672dd"
+      "bytes": 13967,
+      "sha256": "50eef6eae680a891f40cfe64557f5b450a1cb6a71bf8fa768923fb0740f74cf4"
     },
     "planet-port/source/engine/src/C4BrowserNetwork.cpp": {
       "bytes": 6233,
@@ -7161,16 +7161,16 @@
       "sha256": "8897ec9ac6aa4cd8a3bdfcf18104ba6a3c02ecfda4067b036419d8f3b8f3b47a"
     },
     "planet-port/source/engine/src/C4Menu.cpp": {
-      "bytes": 37528,
-      "sha256": "169837ae0945731038b335ed637cdd13d71aa5123fdea46f344aa0fc2f8514e5"
+      "bytes": 38020,
+      "sha256": "437bbdfd3a36c9d52b9d935eac6dc9693890ca60ec2d34ecaa410182d3e3a7a4"
     },
     "planet-port/source/engine/src/C4MessageBoard.cpp": {
       "bytes": 8698,
       "sha256": "39730042b1774f12c6f4ebde78c125365051b7ac00cdcf90755d418ce434b245"
     },
     "planet-port/source/engine/src/C4MouseControl.cpp": {
-      "bytes": 37777,
-      "sha256": "233578a950337f83bf9bf402a1695f50344bb4bbc6555be7827449b494ee9448"
+      "bytes": 39087,
+      "sha256": "d31844bc64dd253db1324b1e5537f208357064d8536805a32b10ef3da7373f33"
     },
     "planet-port/source/engine/src/C4Movement.cpp": {
       "bytes": 14134,
@@ -7309,8 +7309,8 @@
       "sha256": "cec00cbc78a654081f89ab85ff25cfe2dc6a58abe3daef0c3bcd2d383c4be080"
     },
     "planet-port/source/engine/src/C4Viewport.cpp": {
-      "bytes": 13182,
-      "sha256": "437f87434cbf8300694ff0ad5a8104a6b04f2bfa2ccbb5263a57e20cdfe18b4b"
+      "bytes": 13659,
+      "sha256": "6e3aed2af67a2aa3b9b36383c34d904c380214a37f870a91cf2cd51eda825ab0"
     },
     "planet-port/source/engine/src/C4Weather.cpp": {
       "bytes": 4611,
@@ -8338,11 +8338,11 @@
     },
     "rage-port/patches/manifest.json": {
       "bytes": 12536,
-      "sha256": "f7661443eddb6a55177ed6f19d5b2af6864aaa83f12f29fa8297d29dac9c54a4"
+      "sha256": "69c5eb91bca2847698d35890b23f39fd32b4bc3e12e6823e062489fb20b7ee24"
     },
     "rage-port/patches/original-to-browser.patch": {
-      "bytes": 107963,
-      "sha256": "53106e769b9216da20b18d11c0b57869cc063b352fe48de8cf2bd5207a65b960"
+      "bytes": 119895,
+      "sha256": "83f5dea199b275cf411694c4de8e46259fd80f02d82fd19fd4234a1731d26c41"
     },
     "rage-port/scripts/build.py": {
       "bytes": 6034,
@@ -8357,20 +8357,20 @@
       "sha256": "de2c58363193452b0c66bb103380b91d0686d088c45505b571d13cbf5d5808ff"
     },
     "rage-port/scripts/install-web.py": {
-      "bytes": 8679,
-      "sha256": "1a4eba2c4b679b930c8fe973ba90666d43f27d1b4e162e52a7185e5a68402974"
+      "bytes": 8735,
+      "sha256": "dbe4b0913d85441ef02cfdb4560ff4ef5ff014291594b14862012158ebc02400"
     },
     "rage-port/scripts/patch-emscripten.py": {
       "bytes": 8343,
       "sha256": "bf4a5e5dac59b84e7c34352ee6bf4ffc2109d0c85431f523192961ddeb5c2fc5"
     },
     "rage-port/shell/README.md": {
-      "bytes": 12784,
-      "sha256": "f5a78a53b0c0b2408b874da26e79960b7ab0ec6d5838169858af20eed9165c37"
+      "bytes": 12712,
+      "sha256": "7f15b104226ed39ace5b4ae7dd663894c6383b7cf33e74581760f2c08471abd0"
     },
     "rage-port/shell/adaptive-touch.js": {
-      "bytes": 2720,
-      "sha256": "754d6c31efeac319c67614ce949836476dab4e1490233c2dcabe4834f1cc4f83"
+      "bytes": 2752,
+      "sha256": "3ce02cb59d62165c1842a85cc1cece56ebbc4f045f3b6034b8bc5b1bf3451e61"
     },
     "rage-port/shell/assets/Endeavour.ttf": {
       "bytes": 35644,
@@ -8445,8 +8445,8 @@
       "sha256": "5261eea4515a9c753259c198f824567f1789423917e5dad0552cb1f5abec33ea"
     },
     "rage-port/shell/assets/touch-movement.css": {
-      "bytes": 1302,
-      "sha256": "e465f676a6ad6859e2f9e5fcfb796598a773cc19d916be4264809fdb7f64ffc0"
+      "bytes": 6444,
+      "sha256": "c6f5573586f021a76e396cd7626281e05e5b7178eec459d53094290632929bc0"
     },
     "rage-port/shell/discovery-config.js": {
       "bytes": 275,
@@ -8461,12 +8461,12 @@
       "sha256": "8af74b631c7a8a39b35122460419e8fdc7cdc357cd04a53bdb472b437e30c585"
     },
     "rage-port/shell/game.js": {
-      "bytes": 32026,
-      "sha256": "74c92fdfae1677fe778ad0e3e13da12b11ce3014ae42fffd6de8a4fba263e569"
+      "bytes": 32488,
+      "sha256": "2f4c324f90a67771534e8cd3b0dac02299327750e874e926cf8a267c98edcd0d"
     },
     "rage-port/shell/index.html": {
-      "bytes": 37917,
-      "sha256": "0b08d935f61f1a091089a72ac05c12ad677e80cbceace415dda5cafe1cc6ac29"
+      "bytes": 38108,
+      "sha256": "7e2291fc0227a8140bc53fde74a944bdf4d3a56093e6a8625b950feba1b6a3bb"
     },
     "rage-port/shell/multiplayer.js": {
       "bytes": 27019,
@@ -8477,16 +8477,16 @@
       "sha256": "48e1d11f42222181197846f579fc078794a4a06542ba25d164afdd82d9010a6d"
     },
     "rage-port/shell/scenario-library.js": {
-      "bytes": 3106,
-      "sha256": "ac8afb76ffde4ee40a48736ca3cb83a1919780adcf8ae5c67daf7fd746b4cd1b"
+      "bytes": 3107,
+      "sha256": "d8defb6987531449ecc71837d609b35104e0b36b608bdeb84558e26719358c22"
     },
     "rage-port/shell/touch-movement.js": {
-      "bytes": 4622,
-      "sha256": "ef9f257355ebc67eaceb0720631b6b6baf02af4c98c74b00ec9aa19a85b806f6"
+      "bytes": 5292,
+      "sha256": "89a5f310dad91e8522551ab3b33530f3efd32cb1cddbd67679f07402009cb4d2"
     },
-    "rage-port/shell/touch-swipe.js": {
-      "bytes": 7602,
-      "sha256": "8c905627c5374bf1324153d8c761ced038ea20db4060ee37b4e4f43b92a925eb"
+    "rage-port/shell/touch-twohand.js": {
+      "bytes": 27093,
+      "sha256": "79a0792e3c4c2ee0bd2725fe3e5e85382e1629ee5fe3ebe7e4ae9b5184ec81bf"
     },
     "rage-port/source/BUILD.linux": {
       "bytes": 1087,
@@ -10237,8 +10237,8 @@
       "sha256": "00a7aacbadbaaf019089e2c5b3877a4bee5efbbc126a1a34f6ff54a635ca042c"
     },
     "rage-port/source/engine/src/C4Browser.cpp": {
-      "bytes": 22546,
-      "sha256": "6b058af0a83530181cd01e530294b167e306b6dac772501ba65141919217c79b"
+      "bytes": 30481,
+      "sha256": "056e3b08a9b26ec18dd5d10d50914fd1a5e7ceaa7773b423dcc2bdeb07722130"
     },
     "rage-port/source/engine/src/C4BrowserAudio.cpp": {
       "bytes": 5345,
@@ -10537,8 +10537,8 @@
       "sha256": "b82edce0a537257ed239746f3070d9da0a194458862ef3320e290840bb34f9f4"
     },
     "rage-port/source/engine/src/C4Menu.cpp": {
-      "bytes": 41911,
-      "sha256": "6283b96ff5b7d6c98680552719e6398ef6b2ae4e2647f5b19045d7daf591378e"
+      "bytes": 42580,
+      "sha256": "dea1e6cee0ae45df36e54cf39262d32bc698405f3c661f9f3c9e8d88dc43230e"
     },
     "rage-port/source/engine/src/C4MessageBoard.cpp": {
       "bytes": 8115,
@@ -10549,8 +10549,8 @@
       "sha256": "aef73d0ee0f30cfaada0387b23930ce0ff7b182d57a7544c991ff093c6c37116"
     },
     "rage-port/source/engine/src/C4MouseControl.cpp": {
-      "bytes": 42168,
-      "sha256": "2ced7dce64fd7b5f661f60c072b8ed0819d43b0c9e61dc40d372ec0af8d39ed6"
+      "bytes": 43670,
+      "sha256": "d0c74f11837cc44b9c73e65ffa1d5b0686a513e1e72e7357b9a98a5f6b6a53d7"
     },
     "rage-port/source/engine/src/C4Movement.cpp": {
       "bytes": 17462,
@@ -10841,8 +10841,8 @@
       "sha256": "055a59913297a9b3a4dc9bb8cda8e3bfd7fba19c479c12143836e338d1b5e730"
     },
     "rage-port/source/engine/src/C4Viewport.cpp": {
-      "bytes": 57223,
-      "sha256": "4b9a4954e6df9d3de253cb0482d065eb4d1809d3b8e336ed35115284f0bac074"
+      "bytes": 57720,
+      "sha256": "4c7ce52db57e93e321d5e245ec3e7cca6d35543c62e90fd463ceb5858dbf8439"
     },
     "rage-port/source/engine/src/C4Weather.cpp": {
       "bytes": 8419,
@@ -14396,9 +14396,9 @@
       "bytes": 5419,
       "sha256": "e6143e91f941c2416e95f9dfa866cb81863279d4f5c2842352b1c8153083606a"
     },
-    "rage-port/tests/browser-touch-swipe.mjs": {
-      "bytes": 10230,
-      "sha256": "eb3af2e0086c06257b366d164277b8020c51c9d2b51520fac3f7de277199dde2"
+    "rage-port/tests/browser-touch-twohand.mjs": {
+      "bytes": 13674,
+      "sha256": "b146fe3cd0f5bfcbe5b083291d2c4330ea31733328f5853ea7833c9e65970965"
     },
     "rage-port/tests/browser-view.mjs": {
       "bytes": 8519,
@@ -14492,9 +14492,9 @@
       "bytes": 4718,
       "sha256": "f36bb9d2d21977c67c4782d2a38f30cef4fe17c8eba4646973b633702268ed03"
     },
-    "rage-port/tests/touch-swipe.mjs": {
-      "bytes": 8206,
-      "sha256": "9a583cdba75fe9cf53b333187dad286b631a16902e77aaa4ed2c3ab7d7a36bee"
+    "rage-port/tests/touch-twohand.mjs": {
+      "bytes": 12987,
+      "sha256": "589fbb4e1202256913678fa54e1e197b89f8f51080e76bb260127c152298c389"
     },
     "rage-port/tests/tunnel-controls.mjs": {
       "bytes": 3238,
@@ -14621,12 +14621,12 @@
       "sha256": "5aedd9b869c87c8114bf73c071e78e6ac9f091a6e3a623259e8ca50205a42fcb"
     },
     "web/public/planet/game.js": {
-      "bytes": 9950,
-      "sha256": "cf444e5cfb29e6a7e6b9c4ad98643ca6a2088989641a90cf2c6153a13211033c"
+      "bytes": 10449,
+      "sha256": "b74dabf1fc583a18e15cbd20fe373b8f98a01f84d543198e58e86a4bbdf96d49"
     },
     "web/public/planet/index.html": {
-      "bytes": 3908,
-      "sha256": "1a7b1bd2e23efe3a73386b4aebffc6da8b133e28b829392b71c3467dc372808b"
+      "bytes": 3911,
+      "sha256": "7d0b91bc1d5844269890adacf15500f7d9ad35627a7d47ba856eda5760cfe66b"
     },
     "web/public/planet/licenses/DejaVu.txt": {
       "bytes": 3859,
@@ -14649,20 +14649,20 @@
       "sha256": "373f97b0adb7f1533b1cffc3bdad5400c8bfc964c27deb47b972bbff9675d46f"
     },
     "web/public/planet/planet.js": {
-      "bytes": 401421,
-      "sha256": "2aefabf0433599612da70ce3be9c33d3dd9fdd967a3465f594e80b612a4d0b9a"
+      "bytes": 401540,
+      "sha256": "516799644f0984f3ce39c9b778ff216e7a9dd15cc992556fb7c2116ab0521407"
     },
     "web/public/planet/planet.wasm": {
-      "bytes": 2081324,
-      "sha256": "3ec6769435d344f2fb087b3f421d5cf653194102174aed784a3041704d4194a5"
+      "bytes": 2092025,
+      "sha256": "882648aecb3e556a83780510653d7211d403776156d5e622208a2471dca6d241"
     },
     "web/public/planet/source/planet-browser-sources.zip": {
-      "bytes": 1481208,
-      "sha256": "bfb49546aa84434a00763668c43d588df966faf9bc3fefb527a95c213e47e2b5"
+      "bytes": 1485876,
+      "sha256": "21b06977f7b668eb16cbfd2123222ee091a107a1393445231054a9c316bf600d"
     },
     "web/public/rage/adaptive-touch.js": {
-      "bytes": 2720,
-      "sha256": "754d6c31efeac319c67614ce949836476dab4e1490233c2dcabe4834f1cc4f83"
+      "bytes": 2752,
+      "sha256": "3ce02cb59d62165c1842a85cc1cece56ebbc4f045f3b6034b8bc5b1bf3451e61"
     },
     "web/public/rage/assets/Endeavour.ttf": {
       "bytes": 35644,
@@ -14737,12 +14737,12 @@
       "sha256": "5261eea4515a9c753259c198f824567f1789423917e5dad0552cb1f5abec33ea"
     },
     "web/public/rage/assets/touch-movement.css": {
-      "bytes": 1302,
-      "sha256": "e465f676a6ad6859e2f9e5fcfb796598a773cc19d916be4264809fdb7f64ffc0"
+      "bytes": 6444,
+      "sha256": "c6f5573586f021a76e396cd7626281e05e5b7178eec459d53094290632929bc0"
     },
     "web/public/rage/build-manifest.json": {
-      "bytes": 1906,
-      "sha256": "ca848df39a8592f1a6d8592d56542abdc534864cc6203569852c720484ce18bc"
+      "bytes": 1909,
+      "sha256": "2f04593dace1db6d7a59b8528e2ee9f6898ccbdefea19bd3a03e0f2a0f4710c5"
     },
     "web/public/rage/catalog/README.md": {
       "bytes": 6192,
@@ -15625,12 +15625,12 @@
       "sha256": "e610c04265f387bcde14fd7c5885cb55841fcf50fad96d2e06723daa82237441"
     },
     "web/public/rage/clonk.js": {
-      "bytes": 610590,
-      "sha256": "d01a6bbcf4aba16e7ac3cc0daadb42562886743796d41a57bf02f53e75a3eb8e"
+      "bytes": 610709,
+      "sha256": "08b2c6f5f9582098e3804fc4bc4b99d4cdb6b7f8539b31078746f5e064b19d4e"
     },
     "web/public/rage/clonk.wasm": {
-      "bytes": 12997446,
-      "sha256": "3fc60b9e680b5b38bc2b4687e0af0b2bc8be82e62df70737f22c6199bf58997d"
+      "bytes": 13009400,
+      "sha256": "e24b54790c40c06ce0739f8ee135cf36c6309d06b5bc2d4c0ea1d015ab1f97b3"
     },
     "web/public/rage/discovery-config.js": {
       "bytes": 275,
@@ -15645,12 +15645,12 @@
       "sha256": "8af74b631c7a8a39b35122460419e8fdc7cdc357cd04a53bdb472b437e30c585"
     },
     "web/public/rage/game.js": {
-      "bytes": 32026,
-      "sha256": "74c92fdfae1677fe778ad0e3e13da12b11ce3014ae42fffd6de8a4fba263e569"
+      "bytes": 32488,
+      "sha256": "2f4c324f90a67771534e8cd3b0dac02299327750e874e926cf8a267c98edcd0d"
     },
     "web/public/rage/index.html": {
-      "bytes": 37917,
-      "sha256": "0b08d935f61f1a091089a72ac05c12ad677e80cbceace415dda5cafe1cc6ac29"
+      "bytes": 38108,
+      "sha256": "7e2291fc0227a8140bc53fde74a944bdf4d3a56093e6a8625b950feba1b6a3bb"
     },
     "web/public/rage/licenses/Emscripten.txt": {
       "bytes": 5093,
@@ -15805,8 +15805,8 @@
       "sha256": "48e1d11f42222181197846f579fc078794a4a06542ba25d164afdd82d9010a6d"
     },
     "web/public/rage/scenario-library.js": {
-      "bytes": 3106,
-      "sha256": "ac8afb76ffde4ee40a48736ca3cb83a1919780adcf8ae5c67daf7fd746b4cd1b"
+      "bytes": 3107,
+      "sha256": "d8defb6987531449ecc71837d609b35104e0b36b608bdeb84558e26719358c22"
     },
     "web/public/rage/source/ORIGINAL_GAMEPLAY_AUDIT.md": {
       "bytes": 26534,
@@ -15821,8 +15821,8 @@
       "sha256": "22b9b406e127aff8ec8ad697b359e7d575609eb71f22076dbef75ae654517725"
     },
     "web/public/rage/source/browser-port-sources.zip": {
-      "bytes": 13082874,
-      "sha256": "a79e547a37d1f7253bee2b5f991c039cc458565ec10b562a71e36a2f5b408467"
+      "bytes": 13093204,
+      "sha256": "814694846b31f0f98e67b1a2099e499c73508dcfdf65f0d38ed05d00266f5608"
     },
     "web/public/rage/source/browser-view-report.json": {
       "bytes": 46594,
@@ -15897,8 +15897,8 @@
       "sha256": "38badb61d8c8c6e3792d9393dd8b4aa19e0e187e4170fd48eb4d54af0d5dcf63"
     },
     "web/public/rage/source/original-to-browser.patch": {
-      "bytes": 107963,
-      "sha256": "53106e769b9216da20b18d11c0b57869cc063b352fe48de8cf2bd5207a65b960"
+      "bytes": 119895,
+      "sha256": "83f5dea199b275cf411694c4de8e46259fd80f02d82fd19fd4234a1731d26c41"
     },
     "web/public/rage/source/original-warning-baseline/README.md": {
       "bytes": 1868,
@@ -15910,7 +15910,7 @@
     },
     "web/public/rage/source/patch-manifest.json": {
       "bytes": 12536,
-      "sha256": "f7661443eddb6a55177ed6f19d5b2af6864aaa83f12f29fa8297d29dac9c54a4"
+      "sha256": "69c5eb91bca2847698d35890b23f39fd32b4bc3e12e6823e062489fb20b7ee24"
     },
     "web/public/rage/source/round-switch-chromium.json": {
       "bytes": 507,
@@ -15993,24 +15993,24 @@
       "sha256": "5376b6d997393ff28fc6b616351c4fd31b125500e533ff6dcf1c90947b2148a1"
     },
     "web/public/rage/source/touch-menus.json": {
-      "bytes": 22389,
-      "sha256": "31be59dd6812a211dced8b388c7b3241acfc7f1900324b4ca71aa2f4dcd771c1"
+      "bytes": 23941,
+      "sha256": "baa7df14badff8de6a377f6089ca27828ff20a3dc8848b160b449a989bdbf927"
     },
     "web/public/rage/source/touch-movement-chromium.json": {
-      "bytes": 10342,
-      "sha256": "6946018a4a5ff67082bb1d1b6ba214b69c4c638dfdf6485595422dc8bc944d77"
+      "bytes": 11543,
+      "sha256": "cb7901c181b8cd3d64b9a9fb9c99d360cf62ad54eed23ba5b7ba7dc4c9d283ef"
     },
     "web/public/rage/source/touch-movement-webkit.json": {
-      "bytes": 10031,
-      "sha256": "3c409464869706561ed5f8493a6af2db4848ccb277727664a48c8e96aa6ad4b0"
+      "bytes": 11539,
+      "sha256": "402d5ab1bad350e36d85daf5d65e4e891e5696fe34a850b35ba5a7631b407182"
     },
-    "web/public/rage/source/touch-swipe-chromium.json": {
-      "bytes": 21082,
-      "sha256": "bfe8abd9d74898b3a0e21e905cbf1526e9b559ccd6840ee462cde1b3a6f7a0e9"
+    "web/public/rage/source/touch-twohand-chromium.json": {
+      "bytes": 2274,
+      "sha256": "e0759656247f605ce75d4d9371c9b6ba029f397b62b4f818fefab630930ffacd"
     },
-    "web/public/rage/source/touch-swipe-webkit.json": {
-      "bytes": 21105,
-      "sha256": "5e5e85f84579dbd31ee857d6784fbb88f2bead5f6df84d3fbe95b1fe36bee521"
+    "web/public/rage/source/touch-twohand-webkit.json": {
+      "bytes": 2273,
+      "sha256": "e24c9f89b845753bdbe86adf681513858eb959b280b9597977c71c4f641ec990"
     },
     "web/public/rage/source/usability-chromium.json": {
       "bytes": 2025,
@@ -16025,12 +16025,12 @@
       "sha256": "48d0ff27d91ab234a4508020af63653be5c6763339fe6b15e93c866928b0d5cf"
     },
     "web/public/rage/touch-movement.js": {
-      "bytes": 4622,
-      "sha256": "ef9f257355ebc67eaceb0720631b6b6baf02af4c98c74b00ec9aa19a85b806f6"
+      "bytes": 5292,
+      "sha256": "89a5f310dad91e8522551ab3b33530f3efd32cb1cddbd67679f07402009cb4d2"
     },
-    "web/public/rage/touch-swipe.js": {
-      "bytes": 7602,
-      "sha256": "8c905627c5374bf1324153d8c761ced038ea20db4060ee37b4e4f43b92a925eb"
+    "web/public/rage/touch-twohand.js": {
+      "bytes": 27093,
+      "sha256": "79a0792e3c4c2ee0bd2725fe3e5e85382e1629ee5fe3ebe7e4ae9b5184ec81bf"
     },
     "web/public/scenarios.md": {
       "bytes": 4477,

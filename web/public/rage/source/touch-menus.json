@@ -127,10 +127,10 @@
         ]
       },
       "pad": {
-        "x": 240,
-        "y": 512.0625,
-        "width": 140,
-        "height": 245.9375
+        "x": 228,
+        "y": 500.0625,
+        "width": 152,
+        "height": 257.9375
       },
       "state": {
         "running": true,
@@ -139,8 +139,8 @@
         "gameOver": false,
         "evaluated": false,
         "scenario": "Worlds.c4f/Goldmine.c4s",
-        "randomHold": 1918395179,
-        "randomCount": 701,
+        "randomHold": 107673529,
+        "randomCount": 648,
         "landscape": {
           "width": 800,
           "height": 600,
@@ -149,9 +149,9 @@
           "mapZoom": 10
         },
         "weather": {
-          "wind": -63,
-          "temperature": 3,
-          "season": 9
+          "wind": 58,
+          "temperature": 19,
+          "season": 37
         },
         "materials": [
           {
@@ -169,8 +169,8 @@
           {
             "index": 2,
             "name": "Coal",
-            "pixels": 4306,
-            "effectivePixels": 4306
+            "pixels": 3855,
+            "effectivePixels": 3855
           },
           {
             "index": 3,
@@ -187,8 +187,8 @@
           {
             "index": 5,
             "name": "Earth",
-            "pixels": 208925,
-            "effectivePixels": 208925
+            "pixels": 200657,
+            "effectivePixels": 200657
           },
           {
             "index": 6,
@@ -205,14 +205,14 @@
           {
             "index": 8,
             "name": "Gold",
-            "pixels": 7083,
-            "effectivePixels": 7083
+            "pixels": 7234,
+            "effectivePixels": 7234
           },
           {
             "index": 9,
             "name": "Granite",
-            "pixels": 3074,
-            "effectivePixels": 3074
+            "pixels": 1253,
+            "effectivePixels": 1253
           },
           {
             "index": 10,
@@ -241,8 +241,8 @@
           {
             "index": 14,
             "name": "Rock",
-            "pixels": 14487,
-            "effectivePixels": 14487
+            "pixels": 21082,
+            "effectivePixels": 21082
           },
           {
             "index": 15,
@@ -259,14 +259,14 @@
           {
             "index": 17,
             "name": "Sulphur",
-            "pixels": 4646,
-            "effectivePixels": 4646
+            "pixels": 3166,
+            "effectivePixels": 3166
           },
           {
             "index": 18,
             "name": "Tunnel",
-            "pixels": 118,
-            "effectivePixels": 118
+            "pixels": 53,
+            "effectivePixels": 53
           },
           {
             "index": 19,
@@ -277,12 +277,12 @@
           {
             "index": 20,
             "name": "Water",
-            "pixels": 10001,
-            "effectivePixels": 10001
+            "pixels": 2417,
+            "effectivePixels": 2417
           }
         ],
         "goldObjects": 15,
-        "objectCount": 126,
+        "objectCount": 152,
         "players": [
           {
             "number": 0,
@@ -297,13 +297,13 @@
             "pressedCommands": 8,
             "menu": false,
             "cursor": {
-              "number": 127,
+              "number": 153,
               "id": "CLNK",
-              "name": "Zurbel",
-              "x": 491,
-              "y": 235,
-              "fixedX": 32178176,
-              "fixedY": 15400960,
+              "name": "Bran",
+              "x": 319,
+              "y": 274,
+              "fixedX": 20905984,
+              "fixedY": 17956864,
               "vx": 0,
               "vy": 78642,
               "owner": 0,
@@ -313,11 +313,11 @@
               "construction": 100000,
               "selected": true,
               "inLiquid": false,
-              "contained": 124,
+              "contained": 150,
               "procedure": 0,
               "action": "Walk",
               "commandDirection": 0,
-              "facing": 1,
+              "facing": 0,
               "phase": 0,
               "phaseDelay": 0,
               "actionTime": 38,
@@ -355,13 +355,13 @@
             },
             "crew": [
               {
-                "number": 127,
+                "number": 153,
                 "id": "CLNK",
-                "name": "Zurbel",
-                "x": 491,
-                "y": 235,
-                "fixedX": 32178176,
-                "fixedY": 15400960,
+                "name": "Bran",
+                "x": 319,
+                "y": 274,
+                "fixedX": 20905984,
+                "fixedY": 17956864,
                 "vx": 0,
                 "vy": 78642,
                 "owner": 0,
@@ -371,11 +371,11 @@
                 "construction": 100000,
                 "selected": true,
                 "inLiquid": false,
-                "contained": 124,
+                "contained": 150,
                 "procedure": 0,
                 "action": "Walk",
                 "commandDirection": 0,
-                "facing": 1,
+                "facing": 0,
                 "phase": 0,
                 "phaseDelay": 0,
                 "actionTime": 38,
@@ -427,21 +427,21 @@
           "y": 64,
           "width": 390,
           "height": 758,
-          "worldX": 435,
-          "worldY": 46,
+          "worldX": 222,
+          "worldY": 169,
           "worldWidth": 195,
           "worldHeight": 379,
           "zoom": 2,
           "requestedZoom": 2,
           "minZoom": 0.25,
           "headerHeight": 64,
-          "clonkScreenX": 112,
-          "clonkScreenY": 442,
+          "clonkScreenX": 194,
+          "clonkScreenY": 274,
           "occlusion": {
-            "x": 240,
-            "y": 512,
-            "width": 140,
-            "height": 246
+            "x": 228,
+            "y": 500,
+            "width": 152,
+            "height": 258
           }
         }
       }
@@ -586,10 +586,10 @@
         ]
       },
       "pad": {
-        "x": 748,
-        "y": 103.40625,
-        "width": 138,
-        "height": 224.59375
+        "x": 736,
+        "y": 91.40625,
+        "width": 150,
+        "height": 236.59375
       },
       "state": {
         "running": true,
@@ -598,8 +598,8 @@
         "gameOver": false,
         "evaluated": false,
         "scenario": "Worlds.c4f/Goldmine.c4s",
-        "randomHold": 1044559203,
-        "randomCount": 789,
+        "randomHold": 1537928261,
+        "randomCount": 740,
         "landscape": {
           "width": 800,
           "height": 600,
@@ -608,9 +608,9 @@
           "mapZoom": 10
         },
         "weather": {
-          "wind": -63,
-          "temperature": 3,
-          "season": 9
+          "wind": 58,
+          "temperature": 19,
+          "season": 37
         },
         "materials": [
           {
@@ -628,8 +628,8 @@
           {
             "index": 2,
             "name": "Coal",
-            "pixels": 4306,
-            "effectivePixels": 4306
+            "pixels": 3855,
+            "effectivePixels": 3855
           },
           {
             "index": 3,
@@ -646,8 +646,8 @@
           {
             "index": 5,
             "name": "Earth",
-            "pixels": 208925,
-            "effectivePixels": 208925
+            "pixels": 200657,
+            "effectivePixels": 200657
           },
           {
             "index": 6,
@@ -664,14 +664,14 @@
           {
             "index": 8,
             "name": "Gold",
-            "pixels": 7083,
-            "effectivePixels": 7083
+            "pixels": 7234,
+            "effectivePixels": 7234
           },
           {
             "index": 9,
             "name": "Granite",
-            "pixels": 3074,
-            "effectivePixels": 3074
+            "pixels": 1253,
+            "effectivePixels": 1253
           },
           {
             "index": 10,
@@ -700,8 +700,8 @@
           {
             "index": 14,
             "name": "Rock",
-            "pixels": 14487,
-            "effectivePixels": 14487
+            "pixels": 21082,
+            "effectivePixels": 21082
           },
           {
             "index": 15,
@@ -718,14 +718,14 @@
           {
             "index": 17,
             "name": "Sulphur",
-            "pixels": 4646,
-            "effectivePixels": 4646
+            "pixels": 3166,
+            "effectivePixels": 3166
           },
           {
             "index": 18,
             "name": "Tunnel",
-            "pixels": 118,
-            "effectivePixels": 118
+            "pixels": 53,
+            "effectivePixels": 53
           },
           {
             "index": 19,
@@ -736,12 +736,12 @@
           {
             "index": 20,
             "name": "Water",
-            "pixels": 10001,
-            "effectivePixels": 10001
+            "pixels": 2417,
+            "effectivePixels": 2417
           }
         ],
         "goldObjects": 15,
-        "objectCount": 127,
+        "objectCount": 153,
         "players": [
           {
             "number": 0,
@@ -756,13 +756,13 @@
             "pressedCommands": 8,
             "menu": false,
             "cursor": {
-              "number": 127,
+              "number": 153,
               "id": "CLNK",
-              "name": "Zurbel",
-              "x": 491,
-              "y": 235,
-              "fixedX": 32178176,
-              "fixedY": 15400960,
+              "name": "Bran",
+              "x": 319,
+              "y": 274,
+              "fixedX": 20905984,
+              "fixedY": 17956864,
               "vx": 0,
               "vy": 91749,
               "owner": 0,
@@ -772,11 +772,11 @@
               "construction": 100000,
               "selected": true,
               "inLiquid": false,
-              "contained": 124,
+              "contained": 150,
               "procedure": 0,
               "action": "Walk",
               "commandDirection": 0,
-              "facing": 1,
+              "facing": 0,
               "phase": 0,
               "phaseDelay": 0,
               "actionTime": 59,
@@ -814,13 +814,13 @@
             },
             "crew": [
               {
-                "number": 127,
+                "number": 153,
                 "id": "CLNK",
-                "name": "Zurbel",
-                "x": 491,
-                "y": 235,
-                "fixedX": 32178176,
-                "fixedY": 15400960,
+                "name": "Bran",
+                "x": 319,
+                "y": 274,
+                "fixedX": 20905984,
+                "fixedY": 17956864,
                 "vx": 0,
                 "vy": 91749,
                 "owner": 0,
@@ -830,11 +830,11 @@
                 "construction": 100000,
                 "selected": true,
                 "inLiquid": false,
-                "contained": 124,
+                "contained": 150,
                 "procedure": 0,
                 "action": "Walk",
                 "commandDirection": 0,
-                "facing": 1,
+                "facing": 0,
                 "phase": 0,
                 "phaseDelay": 0,
                 "actionTime": 59,
@@ -886,21 +886,21 @@
           "y": 64,
           "width": 896,
           "height": 328,
-          "worldX": 308,
-          "worldY": 153,
+          "worldX": 139,
+          "worldY": 192,
           "worldWidth": 448,
           "worldHeight": 164,
           "zoom": 2,
           "requestedZoom": 2,
           "minZoom": 0.25,
           "headerHeight": 64,
-          "clonkScreenX": 366,
+          "clonkScreenX": 360,
           "clonkScreenY": 228,
           "occlusion": {
-            "x": 748,
-            "y": 103,
-            "width": 138,
-            "height": 225
+            "x": 736,
+            "y": 91,
+            "width": 150,
+            "height": 237
           }
         }
       }
@@ -922,9 +922,39 @@
   "errors": [],
   "initialTouch": {
     "player": 0,
-    "cursor": 127,
+    "cursor": 153,
     "crewCount": 1,
     "menu": false,
+    "digging": false,
+    "frame": 18,
+    "paused": true,
+    "commandDirection": 0,
+    "procedure": 0,
+    "facing": 0,
+    "lastCom": 0,
+    "digMaterial": false,
+    "canDig": true,
+    "contained": false,
+    "itemCount": 0,
+    "itemName": "",
+    "itemActivatable": false,
+    "itemActivate": "",
+    "selfActivatable": false,
+    "selfActivate": "",
+    "canEnter": true,
+    "enterName": "Wooden cabin",
+    "canBuild": false,
+    "buildName": "",
+    "canGrab": false,
+    "grabName": "",
+    "canChop": false,
+    "chopName": "",
+    "canLine": true,
+    "push": null,
+    "container": null,
+    "aimValid": true,
+    "aimX": 0.476923,
+    "aimY": 0.367299,
     "extras": [
       {
         "control": 11,
@@ -939,9 +969,49 @@
   },
   "recruitedTouch": {
     "player": 0,
-    "cursor": 127,
+    "cursor": 153,
     "crewCount": 2,
     "menu": true,
+    "digging": false,
+    "frame": 99,
+    "paused": true,
+    "commandDirection": 0,
+    "procedure": 0,
+    "facing": 0,
+    "lastCom": 0,
+    "digMaterial": false,
+    "canDig": true,
+    "contained": true,
+    "itemCount": 0,
+    "itemName": "",
+    "itemActivatable": false,
+    "itemActivate": "",
+    "selfActivatable": false,
+    "selfActivate": "",
+    "canEnter": false,
+    "enterName": "",
+    "canBuild": false,
+    "buildName": "",
+    "canGrab": false,
+    "grabName": "",
+    "canChop": false,
+    "chopName": "",
+    "canLine": false,
+    "push": null,
+    "container": {
+      "name": "Wooden cabin",
+      "canBuy": true,
+      "canSell": true,
+      "hasItems": true,
+      "downOverride": false,
+      "downDouble": false,
+      "leftOverride": false,
+      "rightOverride": false,
+      "controls": {}
+    },
+    "aimValid": false,
+    "aimX": 0.401786,
+    "aimY": 0.550725,
     "extras": [
       {
         "control": 11,

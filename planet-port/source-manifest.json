@@ -731,7 +731,7 @@
     {
       "path": "engine/src/C4Browser.cpp",
       "upstreamSha256": null,
-      "browserSha256": "876e8b5812bcf2267dbf44ac832cde576be2dcd8128f9fba21078b28844672dd",
+      "browserSha256": "50eef6eae680a891f40cfe64557f5b450a1cb6a71bf8fa768923fb0740f74cf4",
       "modified": true
     },
     {
@@ -935,7 +935,7 @@
     {
       "path": "engine/src/C4Menu.cpp",
       "upstreamSha256": "f14f521638d746457584f3b28c0b0cc5071e8ca05c063a974ef2b351639f8f90",
-      "browserSha256": "169837ae0945731038b335ed637cdd13d71aa5123fdea46f344aa0fc2f8514e5",
+      "browserSha256": "437bbdfd3a36c9d52b9d935eac6dc9693890ca60ec2d34ecaa410182d3e3a7a4",
       "modified": true
     },
     {
@@ -947,7 +947,7 @@
     {
       "path": "engine/src/C4MouseControl.cpp",
       "upstreamSha256": "59f2ba3ea8188876f979223d626f44ab3b58127ce46bb7c271518a23149e1e71",
-      "browserSha256": "233578a950337f83bf9bf402a1695f50344bb4bbc6555be7827449b494ee9448",
+      "browserSha256": "d31844bc64dd253db1324b1e5537f208357064d8536805a32b10ef3da7373f33",
       "modified": true
     },
     {
@@ -1157,7 +1157,7 @@
     {
       "path": "engine/src/C4Viewport.cpp",
       "upstreamSha256": "6170934fdbb77e58a68ba2af2582aba01bed18e0e09c4cfebb636308681b8f81",
-      "browserSha256": "437f87434cbf8300694ff0ad5a8104a6b04f2bfa2ccbb5263a57e20cdfe18b4b",
+      "browserSha256": "6e3aed2af67a2aa3b9b36383c34d904c380214a37f870a91cf2cd51eda825ab0",
       "modified": true
     },
     {

@@ -673,6 +673,9 @@ void C4MouseControl::UpdateScrolling()
 	{
 	// Assume no scrolling
 	Scrolling=false;
+#ifdef __EMSCRIPTEN__
+	if (BrowserTouchControlsVisible) return;
+#endif
 	// No scrolling if on region
 	if (TargetRegion) return;
 	// Scrolling on border
@@ -915,6 +918,10 @@ void C4MouseControl::DragNone()
 		{
 		// don't begin dragging from FoW; unless it's a menu
 		if (FogOfWar && DownCursor != C4MC_Cursor_Region) return;
+#ifdef __EMSCRIPTEN__
+		// Touch controls handle gameplay; ignore accidental drags on the map.
+		if (BrowserTouchControlsVisible && DownCursor != C4MC_Cursor_Region) return;
+#endif
 		switch (DownCursor)
 			{
 			// Drag start selecting in landscape
@@ -983,6 +990,10 @@ void C4MouseControl::LeftDouble()
 	LeftButtonDown=false;
 	// Set ignore flag for next left up
 	LeftDoubleIgnoreUp=true;
+#ifdef __EMSCRIPTEN__
+	// Touch controls handle world actions; ignore accidental double-taps on the map.
+	if (BrowserTouchControlsVisible) return;
+#endif
 	// Evaluate left double by drag status (can only be C4MC_Drag_None really)
 	switch (Drag)
 		{
@@ -1141,6 +1152,45 @@ void C4MouseControl::LeftUpDragNone()
 			// Region com & data
 			SendControl(DownRegion.Com,DownRegion.Data);
 			break;
+#ifdef __EMSCRIPTEN__
+		default:
+			if (BrowserTouchControlsVisible) break;
+			// Fall through to normal desktop mouse actions below.
+			switch (Cursor)
+				{
+				// Selection
+				case C4MC_Cursor_Select:
+					// Crew selection to control queue
+					if (!IsPassive()) Game.Input.Add(CID_PlrSelect,
+						new C4ControlPlayerSelect(Player,Selection));
+					break;
+				// Jump
+				case C4MC_Cursor_JumpLeft: case C4MC_Cursor_JumpRight:
+					SendCommand(C4CMD_Jump,X,Y,NULL);
+					break;
+				// Help
+				case C4MC_Cursor_Help:
+					if (DownTarget)
+						{
+						if (DownTarget->Def->GetDesc())
+							Caption.Format("%s: %s",DownTarget->GetName(), DownTarget->Def->GetDesc());
+						else
+							Caption.Copy(DownTarget->GetName());
+						KeepCaption=Caption.getLength()/2;
+						IsHelpCaption = true;
+						}
+					break;
+				// Nothing
+				case C4MC_Cursor_Nothing:
+					break;
+				// Movement
+				default:
+					// MoveTo command to control queue
+					SendCommand(C4CMD_MoveTo,X,Y,NULL);
+					break;
+				}
+			break;
+#else
 		// Selection
 		case C4MC_Cursor_Select:
 			// Crew selection to control queue
@@ -1171,6 +1221,7 @@ void C4MouseControl::LeftUpDragNone()
 			// MoveTo command to control queue
 			SendCommand(C4CMD_MoveTo,X,Y,NULL);
 			break;
+#endif
 		}
 	// Clear selection
 	Selection.Clear();						
@@ -1259,6 +1310,9 @@ void C4MouseControl::RightUpDragNone()
 	// Region: send control
 	if (Cursor==C4MC_Cursor_Region)
 		{ SendControl(DownRegion.RightCom); return; }
+#ifdef __EMSCRIPTEN__
+	if (BrowserTouchControlsVisible) return;
+#endif
 
 	// Help: end
 	if (Help)

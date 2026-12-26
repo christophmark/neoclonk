@@ -38,7 +38,7 @@ window.NeoclonkTouch = {
     button.title=variants.map(v=>`${v.gesture==='double'?'Double tap':v.gesture==='single'?'Single tap':'Tap'}: ${v.label||text}`).join('\n');
    }
    row.hidden=extras.every(({button})=>button.hidden);
-   changed();
+   if(pad.dataset.mode!=='twohand')changed();
   }
   // Four small metadata reads per second, only with the touch pad in use. No
   // world snapshots, script execution, or per-frame DOM/viewport rebuilding.

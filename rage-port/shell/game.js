@@ -80,9 +80,15 @@
   }catch(error){feedback.textContent=error.message;log('[save]',error.message);return false;}finally{saveBusy=false;button.disabled=!ready;button.textContent='Save';saveFeedbackTimer=setTimeout(()=>{feedback.hidden=true;},5000);if(state.phase==='playing')canvas.focus();}
  }
  function updateView(){viewFrame=0;if(exited||!ready||!window.Module?._nc_browser_view)return;const size=screenSize(),stage=$('stage').getBoundingClientRect(),pad=$('touchpad').getBoundingClientRect(),visible=!$('touchpad').hidden;
-  const args=[size.width,size.height,worldZoom,visible?Math.round(pad.left-stage.left):0,visible?Math.round(pad.top-stage.top):0,visible?Math.ceil(pad.width):0,visible?Math.ceil(pad.height):0];
+  const layout=visible?movement.getLayout(stage):{split:false,leftEdge:0,rightEdge:0,topY:0};
+  const args=[size.width,size.height,worldZoom,
+   visible?(layout.split?0:Math.round(pad.left-stage.left)):0,
+   visible?(layout.split?layout.topY:Math.round(pad.top-stage.top)):0,
+   visible?(layout.split?Math.max(1,size.width):Math.ceil(pad.width)):0,
+   visible?(layout.split?Math.max(1,size.height-layout.topY):Math.ceil(pad.height)):0];
   const signature=['number','number','number','number','number','number','number'];
   if(window.Module.ccall('nc_browser_view','number',signature,args)!==1){setTimeout(scheduleView,100);return;}
+  if(window.Module._nc_browser_touch_layout)window.Module.ccall('nc_browser_touch_layout','number',['number','number','number','number'],[layout.split?1:0,layout.leftEdge,layout.rightEdge,layout.topY]);
   const game=JSON.parse(window.Module.ccall('nc_browser_state','string',[],[])),view=game.viewport;
   if(!view||(!viewInitialized&&!game.players.some(player=>player.cursor))){setTimeout(scheduleView,100);return;}
   viewInitialized=true;
@@ -142,7 +148,7 @@
  for(const button of document.querySelectorAll('#touchpad button'))bindTouch(button);
  const coarse=matchMedia('(pointer: coarse)');
  let touchWanted=coarse.matches||query.get('touch')==='1',menuWasPaused=false;
- function showTouch(show){touchWanted=show;$('touchpad').hidden=!ready||state.phase!=='playing'||!show;scheduleView();}
+ function showTouch(show){touchWanted=show;$('touchpad').hidden=!ready||state.phase!=='playing'||!show;movement.sync();scheduleView();}
  coarse.addEventListener('change',()=>showTouch(coarse.matches||query.get('touch')==='1'));
  const touch=NeoclonkTouch.create({pad:$('touchpad'),enabled:()=>ready&&!failed&&!exited&&!window.__planetHost&&!$('touchpad').hidden,
   read:readTouch,

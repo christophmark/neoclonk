@@ -1179,19 +1179,29 @@ void C4Viewport::Execute()
 void C4Viewport::AdjustPosition()
 	{
 #ifdef __EMSCRIPTEN__
+	extern bool BrowserTouchSplit;
+	extern int BrowserTouchLeft, BrowserTouchRight, BrowserTouchTop;
 	if (PlayerLock && ValidPlr(Player)) {
 		C4Player *player=Game.Players.Get(Player);
 		int safeW=ViewWdt, safeH=ViewHgt;
-		if (BrowserOcclusion.Wdt>0 && BrowserOcclusion.Hgt>0) {
+		int focusX=ViewWdt/2, focusY=ViewHgt/2;
+		if (BrowserTouchSplit) {
+			int left=BoundBy(BrowserTouchLeft-DrawX, 0, ViewWdt);
+			int right=BoundBy(BrowserTouchRight-DrawX, left, ViewWdt);
+			if (right>left) focusX=(left+right)/2;
+			int top=BoundBy(BrowserTouchTop-DrawY-12, 1, ViewHgt);
+			if (right-left<280 && top<ViewHgt) { safeH=top; focusY=top/2; }
+		} else if (BrowserOcclusion.Wdt>0 && BrowserOcclusion.Hgt>0) {
 			int left=BoundBy(BrowserOcclusion.x-DrawX-16, 1, ViewWdt);
 			int top=BoundBy(BrowserOcclusion.y-DrawY-16, 1, ViewHgt);
-			if (left*ViewHgt >= top*ViewWdt) safeW=left; else safeH=top;
+			if (left*ViewHgt >= top*ViewWdt) { safeW=left; focusX=safeW/2; }
+			else { safeH=top; focusY=safeH/2; }
 		}
 		const int w=BrowserWorldWidth(), h=BrowserWorldHeight();
 		const int mx=int((ViewWdt-safeW)/BrowserZoom);
 		const int my=int((ViewHgt-safeH)/BrowserZoom);
-		int tx=player->ViewX-int(safeW/(2*BrowserZoom));
-		int ty=player->ViewY-int(safeH/(2*BrowserZoom));
+		int tx=player->ViewX-int(focusX/BrowserZoom);
+		int ty=player->ViewY-int(focusY/BrowserZoom);
 		// Keep tracking within the landscape when it fills the usable area.
 		// At overview zoom, center a smaller landscape in the area clear of
 		// the touch controls; the original border renderer fills the margins.

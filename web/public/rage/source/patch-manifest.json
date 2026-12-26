@@ -67,7 +67,7 @@
   {
     "path": "engine/src/C4Browser.cpp",
     "originalSha256": null,
-    "portedSha256": "6b058af0a83530181cd01e530294b167e306b6dac772501ba65141919217c79b"
+    "portedSha256": "056e3b08a9b26ec18dd5d10d50914fd1a5e7ceaa7773b423dcc2bdeb07722130"
   },
   {
     "path": "engine/src/C4BrowserAudio.cpp",
@@ -142,12 +142,12 @@
   {
     "path": "engine/src/C4Menu.cpp",
     "originalSha256": "45826cf662fae00dc9ac4cee895f4f65bf742dd7bb9405555ede81d494b95f5a",
-    "portedSha256": "6283b96ff5b7d6c98680552719e6398ef6b2ae4e2647f5b19045d7daf591378e"
+    "portedSha256": "dea1e6cee0ae45df36e54cf39262d32bc698405f3c661f9f3c9e8d88dc43230e"
   },
   {
     "path": "engine/src/C4MouseControl.cpp",
     "originalSha256": "c677cdfd4917733eebabea77c67b9f605c12294190a55e21e8cb11c224f37b99",
-    "portedSha256": "2ced7dce64fd7b5f661f60c072b8ed0819d43b0c9e61dc40d372ec0af8d39ed6"
+    "portedSha256": "d0c74f11837cc44b9c73e65ffa1d5b0686a513e1e72e7357b9a98a5f6b6a53d7"
   },
   {
     "path": "engine/src/C4MusicFile.cpp",
@@ -207,7 +207,7 @@
   {
     "path": "engine/src/C4Viewport.cpp",
     "originalSha256": "9e7e64ff8ceb21b7dba836177522d667cc1fb4c73eddc883d873ed3f67aa3e69",
-    "portedSha256": "4b9a4954e6df9d3de253cb0482d065eb4d1809d3b8e336ed35115284f0bac074"
+    "portedSha256": "4c7ce52db57e93e321d5e245ec3e7cca6d35543c62e90fd463ceb5858dbf8439"
   },
   {
     "path": "engine/src/C4WinMain.cpp",

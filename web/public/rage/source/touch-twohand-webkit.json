@@ -1,0 +1,78 @@
+{
+  "browser": "webkit",
+  "engines": [
+    {
+      "engine": "rage",
+      "errors": [],
+      "checks": [
+        "Tap mode ignores gap and map taps",
+        "2-Hand rails placed on left/right bottom with crew switch hidden",
+        "Right button starts continuous walk and middle tap stops",
+        "Left button starts continuous walk and middle tap stops",
+        "Jump works in 2-Hand mode",
+        "Throw button dispatches original Throw",
+        "Digging dynamically shows Steer/Collect and stops on middle tap",
+        "Jump dynamically transforms into Enter at hut doorway",
+        "Inside hut dynamically shows Buy, Sell, and Exit",
+        "Native menu clear of rails, directly tappable, and crew switchers appear after recruiting 2nd Clonk"
+      ],
+      "walkedRight": {
+        "number": 127,
+        "id": "CLNK",
+        "name": "James",
+        "x": 525,
+        "y": 287,
+        "fixedX": 34374936,
+        "fixedY": 18808832,
+        "vx": 128450,
+        "vy": 0,
+        "owner": 0,
+        "controller": 0,
+        "energy": 50000,
+        "breath": 50000,
+        "construction": 100000,
+        "selected": true,
+        "inLiquid": false,
+        "contained": 0,
+        "procedure": 0,
+        "action": "Walk",
+        "commandDirection": 3,
+        "facing": 1,
+        "phase": 14,
+        "phaseDelay": 0,
+        "actionTime": 67,
+        "actionData": 0,
+        "contact": 0,
+        "attachment": 8,
+        "contents": [],
+        "menu": null,
+        "commands": []
+      }
+    },
+    {
+      "engine": "planet",
+      "errors": [],
+      "checks": [
+        "2-Hand rails placed on left/right bottom with crew switch hidden",
+        "Right button starts continuous walk and middle tap stops",
+        "Left button starts continuous walk and middle tap stops",
+        "Jump works in 2-Hand mode",
+        "Throw button dispatches original Throw",
+        "Digging dynamically shows Steer/Collect and stops on middle tap"
+      ],
+      "walkedRight": {
+        "number": 85,
+        "x": 78,
+        "y": 318,
+        "action": 0,
+        "commandDirection": 3,
+        "energy": 80000,
+        "rank": 6,
+        "experience": 14696,
+        "canScale": true,
+        "canHangle": true
+      }
+    }
+  ],
+  "passed": true
+}
