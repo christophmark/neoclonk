@@ -7,7 +7,7 @@ const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors
 let report;
 try{
  await page.goto(process.env.GAME_URL||'http://127.0.0.1:3002/');
- await page.getByRole('button',{name:/start|play|enter|begin/i}).first().click();
+ await page.locator('[data-game=rage]').click();await page.locator('.scenario-tile').first().click();await page.locator('#start:not([disabled])').click();
  await page.waitForFunction(()=>['error','exited'].includes(window.__rageBrowser?.getState().phase)||(window.__rageBrowser?.getState().phase==='playing'&&window.Module?._nc_browser_state&&JSON.parse(Module.ccall('nc_browser_state','string',[],[])).players.length),{},{timeout:90000});
  // Original keyboard menu selection produces the game's own UI sound.
  await page.evaluate(()=>{Module.ccall('nc_browser_pause','number',['number'],[1]);Module.ccall('nc_browser_control','number',['number','number','number','number'],[0,4,1,0]);Module.ccall('nc_browser_control','number',['number','number','number','number'],[0,4,0,0]);Module.ccall('nc_browser_step','number',['number'],[15]);});

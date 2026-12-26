@@ -7,7 +7,7 @@ dest.mkdir(parents=True,exist_ok=True)
 for name in ['clonk.js','clonk.wasm','clonk.data']:
  shutil.copy2(port/'dist'/name,dest/name)
 shutil.copy2(port/'shell/index.html',dest/'index.html')
-(dest/'touch-swipe.js').unlink(missing_ok=True)
+for stale in ['touch-swipe.js','touch-twohand.js']:(dest/stale).unlink(missing_ok=True)
 for script in (port/'shell').glob('*.js'):shutil.copy2(script,dest/script.name)
 subprocess.run([sys.executable,str(port/'scripts/install-library.py')],check=True)
 shutil.copytree(port/'shell/assets',dest/'assets',dirs_exist_ok=True)
@@ -57,8 +57,8 @@ for relative,name in [
  ('rage-port/outputs/touch-menus/report.json','touch-menus.json'),
  ('rage-port/outputs/touch-movement-chromium/report.json','touch-movement-chromium.json'),
  ('rage-port/outputs/touch-movement-webkit/report.json','touch-movement-webkit.json'),
- ('rage-port/outputs/touch-twohand-chromium/report.json','touch-twohand-chromium.json'),
- ('rage-port/outputs/touch-twohand-webkit/report.json','touch-twohand-webkit.json'),
+ ('rage-port/outputs/touch-wide-sound-chromium/report.json','touch-wide-sound-chromium.json'),
+ ('rage-port/outputs/touch-wide-sound-webkit/report.json','touch-wide-sound-webkit.json'),
  ('rage-port/outputs/exit/report.json','native-exit-persistence.json'),
  ('rage-port/outputs/exit-webkit/report.json','native-exit-persistence-webkit.json')]:
  report=root/relative

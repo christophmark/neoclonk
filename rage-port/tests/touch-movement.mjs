@@ -26,5 +26,16 @@ try {
  await reset();await page.evaluate(()=>{send('KeyC','pointerdown');info.digging=true;send('KeyC','pointerup');});assert(!(await events()).some(([c])=>c==='KeyX'),'Digging started during a hold must survive release');
  await reset();await page.getByRole('radio',{name:'Tap',exact:true}).check();await page.getByRole('radio',{name:'Hold',exact:true}).check();assert(!(await events()).some(([c])=>c==='KeyX'),'Changing mode must not stop active digging');
  assert.equal(await page.evaluate(()=>localStorage.getItem('neoclonk.touch.movement-mode')),'hold');
- console.log(`PASS ${kind}: tap, hold, cancellation, opposing fingers, native menus, crew changes, focus loss and stored preference`);
+ // Wide toggle expands pad class and persists preference.
+ const wideBox=page.getByRole('checkbox',{name:'Wide buttons'});
+ assert.equal(await wideBox.isChecked(),false);
+ await wideBox.check();
+ assert.equal(await page.locator('#pad').evaluate(el=>el.classList.contains('wide')),true,'Wide toggle adds .wide class');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('neoclonk.touch.wide-pad')),'1');
+ await wideBox.uncheck();
+ assert.equal(await page.locator('#pad').evaluate(el=>el.classList.contains('wide')),false);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('neoclonk.touch.wide-pad')),'0');
+ // Only Tap and Hold radios exist (no Swipe/2-Hand).
+ assert.equal(await page.getByRole('radio').count(),2);
+ console.log(`PASS ${kind}: tap, hold, wide toggle, cancellation, opposing fingers, native menus, crew changes, focus loss and stored preferences`);
 }finally{await browser.close();}

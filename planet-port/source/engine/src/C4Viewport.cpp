@@ -1,7 +1,5 @@
 #include <C4Include.h>
 extern int PlanetTouchX,PlanetTouchY,PlanetTouchW,PlanetTouchH;
-extern bool BrowserTouchSplit;
-extern int PlanetTouchLeft,PlanetTouchRight,PlanetTouchTop,PlanetTouchLeftCss,PlanetTouchRightCss;
 
 LRESULT APIENTRY ViewportWinProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) { return 0; }
 void UpdateWindowLayout(HWND hwnd) {}
@@ -150,7 +148,7 @@ void C4Viewport::DrawCursorInfo(C4FacetEx &cgo) {
       // Secondary area (side)
       ccgo2.Set(cgo.Surface, cgo.X + cgo.Wdt - iSize2, cgo.Y, iSize2, cgo.Hgt - iSize - 5);
       if(PlanetTouchW>0&&PlanetTouchH>0) {
-        if(!BrowserTouchSplit)ccgo.Wdt=Max(iSize,Min(ccgo.Wdt,PlanetTouchX-cgo.X-4));
+        if(PlanetTouchX>cgo.X+cgo.Wdt/3)ccgo.Wdt=Max(iSize,Min(ccgo.Wdt,PlanetTouchX-cgo.X-4));
         if(cursor->Contents.ObjectCount()>0)ccgo.Y-=C4SymbolSize+C4SymbolBorder;
         ccgo2.X=cgo.X;
       }
@@ -335,13 +333,7 @@ void C4Viewport::AdjustPosition() {
     if (Game.Players.Get(Player)->ViewMode == C4PVM_Scrolling || FirstFrame)
       iScrollRange = 0;
     int focusX=ViewWdt/2,focusY=ViewHgt/2;
-    if(BrowserTouchSplit) {
-      int left=BoundBy(PlanetTouchLeft,0,ViewWdt);
-      int right=BoundBy(PlanetTouchRight,left,ViewWdt);
-      if(right>left)focusX=(left+right)/2;
-      if(PlanetTouchRightCss-PlanetTouchLeftCss<280 && PlanetTouchTop>0 && PlanetTouchTop<ViewHgt)
-        focusY=Max(20,PlanetTouchTop/2);
-    } else if(PlanetTouchW>0&&PlanetTouchH>0) {
+    if(PlanetTouchW>0&&PlanetTouchH>0) {
       if(PlanetTouchX<ViewWdt*2/3)focusY=Max(20,PlanetTouchY/2);
       else focusX=Min(focusX,Max(20,PlanetTouchX/2));
     }

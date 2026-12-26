@@ -1,75 +1,49 @@
-/* Shared touch movement mode switcher, hit-shielded classic pad, and two-handed dynamic rails. */
-#touch-movement-mode{grid-column:1/-1;display:flex;min-width:0;min-height:36px;border:1px solid #d0b480a8;border-radius:5px;overflow:hidden;background:#281c10b8;color:#fff1cf;font:12px/1.1 Georgia,serif;text-shadow:1px 1px #000;touch-action:manipulation}
+/* Compact Tap / Hold + Wide toggle above the touch pad, full-width wide mode, and top-bar Sound button. */
+#touch-movement-mode{grid-column:1/-1;display:flex;align-items:stretch;gap:4px;min-width:0;min-height:36px;font:12px/1.1 Georgia,serif;text-shadow:1px 1px #000;touch-action:manipulation}
+#touch-movement-mode .mode-radios{display:flex;flex:2;min-width:0;border:1px solid #d0b480a8;border-radius:5px;overflow:hidden;background:#281c10b8;color:#fff1cf}
+#touch-movement-mode .wide-toggle{position:relative;display:flex;flex:1;min-width:0;border:1px solid #d0b480a8;border-radius:5px;overflow:hidden;background:#281c10b8;color:#fff1cf;cursor:pointer}
 #touch-movement-mode label{position:relative;display:flex;flex:1;min-width:0;cursor:pointer}
 #touch-movement-mode input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
-#touch-movement-mode span{display:flex;align-items:center;justify-content:center;width:100%;padding:6px 2px;margin:0;font:inherit;white-space:nowrap}
-#touch-movement-mode label+label{border-left:1px solid #c9ab7977}
+#touch-movement-mode span{display:flex;align-items:center;justify-content:center;width:100%;padding:6px 3px;margin:0;font:inherit;white-space:nowrap}
+#touch-movement-mode .mode-radios label+label{border-left:1px solid #c9ab7977}
 #touch-movement-mode input:checked+span{background:#846039;color:#fff0bc;box-shadow:inset 0 0 0 1px #edce8e;font-weight:bold}
 #touch-movement-mode input:focus-visible+span{outline:2px solid #ffdf88;outline-offset:-3px}
 
-/* Cushion padding around the classic pad prevents gap taps from slipping onto the map. */
-#touchpad:not([data-mode="twohand"]){padding:6px;border-radius:7px}
+/* Cushion padding around the touch pad prevents gap taps from slipping onto the map. */
+#touchpad{padding:6px;border-radius:7px}
 
-/* Two-handed mode: hide classic 3x3 pad and float the compact mode switch to top-center. */
-#touchpad[data-mode="twohand"]{position:fixed;inset:0;right:auto;bottom:auto;width:auto;height:auto;display:block;padding:0;opacity:1;pointer-events:none;background:none;z-index:5}
-#touchpad[data-mode="twohand"]>button,#touchpad[data-mode="twohand"]>#special-controls{display:none!important}
-#touchpad[data-mode="twohand"]>#touch-movement-mode{position:fixed;top:66px;left:50%;transform:translateX(-50%);width:142px;min-height:28px;font-size:11px;opacity:.86;pointer-events:auto;box-shadow:0 2px 8px #0007}
-#touchpad[data-mode="twohand"]>#touch-movement-mode span{padding:5px 2px}
-/* Planet header has open wooden center between Exit and Zoom buttons. */
-body:has(#header) #touchpad[data-mode="twohand"]>#touch-movement-mode{top:10px;width:148px;min-height:30px}
-@media(max-width:440px){
- body:has(#header) #touchpad[data-mode="twohand"]>#touch-movement-mode{left:auto;right:104px;transform:none;width:min(142px,calc(100vw - 242px));font-size:10px}
-}
+/* Wide mode: span buttons across the full width of the screen. */
+#touchpad.wide{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));width:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;padding:6px}
+body:has(#header) #touchpad.wide{bottom:calc(46px + env(safe-area-inset-bottom))}
+#touchpad.wide button{min-height:clamp(46px,11vw,58px)}
+@media(min-width:520px){#touchpad.wide #touch-movement-mode{max-width:340px;width:100%;justify-self:end}}
 
-/* Two-handed control overlay: left & right thumb rails plus subtle bottom-center Stop badge. */
-body[data-phase]:not([data-phase="playing"]) #twohand-controls{display:none!important}
-#twohand-controls{position:fixed;inset:0;z-index:4;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-#twohand-controls *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-sizing:border-box}
-.touch-rail{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;gap:6px;padding:8px;width:94px;pointer-events:auto;touch-action:none}
-.touch-rail-left{left:max(14px,env(safe-area-inset-left))}
-.touch-rail-right{right:max(4px,env(safe-area-inset-right))}
-body:has(#header) .touch-rail{bottom:calc(46px + env(safe-area-inset-bottom))}
-body:has(#header) .touch-rail-left{left:max(18px,env(safe-area-inset-left))}
-
-.th-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:54px;padding:4px 3px;border:1px solid #d8ba84b8;border-radius:7px;background:#24170cb8;color:#fff2d4;text-shadow:1px 1px 1px #000;box-shadow:inset 0 0 6px #0006,0 2px 6px #0005;touch-action:none;cursor:pointer;font-family:Georgia,serif;line-height:1.1;transition:background .08s,border-color .08s}
-.th-btn b{font-weight:normal;font-size:20px;line-height:1}
-.th-btn span{font-size:11px;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.th-btn small{font-size:9px;color:#ead3a2;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.th-btn.th-move{min-height:60px;background:#2c1c0ec8;border-color:#e4c488cf}
-.th-btn.th-move b{font-size:23px}
-.th-btn.th-context{background:#38240fd4;border-color:#ffcf58e0;color:#fff7d6}
-.th-btn.th-utility,.th-btn.th-crew{min-height:38px;padding:3px 2px;background:#1e130ab0}
-.th-btn.th-utility b,.th-btn.th-crew b{font-size:15px}
-.th-btn.th-utility span,.th-btn.th-crew span{font-size:10px;margin-top:1px}
-.th-btn.th-muted{opacity:.62}
-.th-btn.th-moving,.th-btn.th-on{background:#6e491dd8;border-color:#ffe082;box-shadow:inset 0 0 0 1px #ffdf80,0 0 8px #ffcf5844}
-.th-btn.active{background:#9b6a2be8;border-color:#ffe999;color:#fff9d8;transform:translateY(1px)}
-
-.th-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
-.th-pair .th-btn{min-height:38px;padding:2px 1px}
-.th-pair .th-btn b{font-size:14px}
-.th-pair .th-btn span{font-size:9px}
-.th-pair .th-btn small{display:none}
-
-#touch-stop-pill{position:fixed;left:50%;bottom:calc(62px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:5px;min-width:86px;min-height:38px;padding:6px 14px;border:1px solid #d0b48090;border-radius:999px;background:#20150ba3;color:#f6e4bc;text-shadow:1px 1px #000;font:12px/1 Georgia,serif;pointer-events:auto;touch-action:none;cursor:pointer;box-shadow:0 2px 8px #0005;transition:background .12s,border-color .12s,transform .12s}
-#touch-stop-pill b{font-weight:normal;font-size:13px;line-height:1}
-#touch-stop-pill.pulse,#touch-stop-pill:active{background:#9b6a2be8;border-color:#ffe68a;color:#fff8d2;transform:translateX(-50%) scale(.96)}
-body:has(#header) #touch-stop-pill{bottom:calc(54px + env(safe-area-inset-bottom))}
+/* Top-bar Sound button (Rage #game-header and Planet #header). */
+#sound-toggle{display:inline-flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+#sound-toggle svg{width:22px;height:22px;display:block;pointer-events:none}
+#sound-toggle.muted{opacity:.75;color:#d6c09d}
+#sound-toggle.needs-unlock{color:#ffe68a;box-shadow:0 0 0 2px #ffcf58cc,0 0 10px #ffcf5866}
+#game-header #sound-toggle{position:absolute;right:calc(max(8px,env(safe-area-inset-right)) + 96px);top:20px;width:44px;height:44px}
+#header #sound-toggle{margin-left:auto;width:44px;min-width:44px;min-height:38px}
+#header #zoom-out{margin-left:0}
 
 /* The original engine also suppresses its rendered mouse pointer. */
 body:has(#touchpad:not([hidden])) canvas{cursor:none!important}
 
+@media(max-width:440px){
+ #game-header #zoom-control{width:80px;height:40px;gap:4px}
+ #game-header #zoom-control button{width:38px;min-width:38px;height:40px;font-size:24px}
+ #game-header #sound-toggle{right:calc(max(8px,env(safe-area-inset-right)) + 84px);width:38px;height:40px}
+ #game-header #sound-toggle svg{width:20px;height:20px}
+}
+@media(max-width:360px){
+ #game-header #zoom-control{width:74px;height:38px;gap:2px}
+ #game-header #zoom-control button{width:36px;min-width:36px;height:38px;font-size:22px}
+ #game-header #sound-toggle{right:calc(max(8px,env(safe-area-inset-right)) + 76px);width:36px;height:38px}
+}
 @media(max-height:520px){
- .touch-rail{bottom:calc(40px + env(safe-area-inset-bottom));gap:4px;padding:6px;width:82px}
- body:has(#header) .touch-rail{bottom:calc(36px + env(safe-area-inset-bottom))}
- .th-btn{min-height:42px;padding:2px 2px}
- .th-btn b{font-size:17px}
- .th-btn span{font-size:10px;margin-top:1px}
- .th-btn small{display:none}
- .th-btn.th-move{min-height:46px}
- .th-btn.th-move b{font-size:19px}
- .th-btn.th-utility,.th-btn.th-crew,.th-pair .th-btn{min-height:32px}
- .th-btn.th-utility b,.th-btn.th-crew b,.th-pair .th-btn b{font-size:13px}
- #touch-stop-pill{bottom:calc(46px + env(safe-area-inset-bottom));min-height:32px;padding:4px 12px;font-size:11px}
- body:has(#header) #touch-stop-pill{bottom:calc(40px + env(safe-area-inset-bottom))}
+ #touchpad.wide{bottom:calc(36px + env(safe-area-inset-bottom));gap:4px;padding:4px}
+ body:has(#header) #touchpad.wide{bottom:calc(32px + env(safe-area-inset-bottom))}
+ #touchpad.wide button{min-height:38px}
+ #touchpad.wide #touch-movement-mode{min-height:30px;max-width:260px}
 }

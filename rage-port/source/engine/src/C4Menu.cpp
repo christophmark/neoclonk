@@ -797,29 +797,8 @@ void C4Menu::UpdateScrollBar()
 #ifdef __EMSCRIPTEN__
 void C4Menu::DrawBrowser(C4FacetEx &cgo, const C4Rect &occlusion)
 	{
-	extern bool BrowserTouchSplit;
-	extern int BrowserTouchLeft, BrowserTouchRight, BrowserTouchTop;
 	if (!IsActive()) return;
-	if (BrowserTouchSplit)
-		{
-		if (!LocationSet) { InitLocation(cgo); LocationSet=TRUE; }
-		int left = BoundBy(BrowserTouchLeft - cgo.TargetX, 0, cgo.Wdt);
-		int right = BoundBy(BrowserTouchRight - cgo.TargetX, left, cgo.Wdt);
-		int top = BoundBy(BrowserTouchTop - cgo.TargetY, 0, cgo.Hgt);
-		int x, y;
-		if (right - left >= rcBounds.Wdt + 12)
-			{
-			x = left + (right - left - rcBounds.Wdt) / 2;
-			y = Max(0, cgo.Hgt - rcBounds.Hgt - 8);
-			}
-		else
-			{
-			x = Max(0, (cgo.Wdt - rcBounds.Wdt) / 2);
-			y = Max(0, top - rcBounds.Hgt - 8);
-			}
-		SetPos(x, y);
-		}
-	else if (occlusion.Wdt > 0 && occlusion.Hgt > 0)
+	if (occlusion.Wdt > 0 && occlusion.Hgt > 0)
 		{
 		if (!LocationSet) { InitLocation(cgo); LocationSet=TRUE; }
 		// These are native GUI coordinates, so rendering and hit testing move

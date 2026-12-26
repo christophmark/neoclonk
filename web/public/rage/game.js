@@ -22,7 +22,7 @@
  function setStatus(message){state.lastStatus=String(message||'');$('status').textContent=state.lastStatus;}
  function storageStatus(message){if($('storage-status'))$('storage-status').textContent=message;}
  function log(...args){const line=args.map(String).join(' ');logs.push(line);if(logs.length>600)logs.shift();$('debug').textContent=logs.join('\n');console.log('[Clonk]',line);
-  if(/Game (started|resumed|joined)\./.test(line)){ready=true;state.ready=true;phase('playing');cover.hidden=true;$('game-save').disabled=!!session;$('game-save').title=session?'Saving a connected round is not available yet.':'Save round on this device';showTouch(touchWanted);touch.refresh();canvas.focus();scheduleView();if(session)window.__neoclonkMultiplayer?.engineReady();}
+  if(/Game (started|resumed|joined)\./.test(line)){ready=true;state.ready=true;phase('playing');cover.hidden=true;$('game-save').disabled=!!session;$('game-save').title=session?'Saving a connected round is not available yet.':'Save round on this device';showTouch(touchWanted);touch.refresh();audio.sync();canvas.focus();scheduleView();if(session)window.__neoclonkMultiplayer?.engineReady();}
   if(line.includes('Game saved.'))setTimeout(()=>{rememberSaves();syncSaves();},0);
  }
  function fail(message){if(failed)return;failed=true;ready=false;clearInterval(syncTimer);cancelAnimationFrame(viewFrame);viewFrame=0;state.ready=false;state.error=String(message);phase('error');cover.hidden=false;$('title').textContent='Could not start the scenario';$('intro').textContent='Reload to try again. Your stored saves are retained.';$('start').disabled=true;$('error').hidden=false;$('error').textContent=state.error;$('debug').hidden=false;log(state.error);}
@@ -80,15 +80,9 @@
   }catch(error){feedback.textContent=error.message;log('[save]',error.message);return false;}finally{saveBusy=false;button.disabled=!ready;button.textContent='Save';saveFeedbackTimer=setTimeout(()=>{feedback.hidden=true;},5000);if(state.phase==='playing')canvas.focus();}
  }
  function updateView(){viewFrame=0;if(exited||!ready||!window.Module?._nc_browser_view)return;const size=screenSize(),stage=$('stage').getBoundingClientRect(),pad=$('touchpad').getBoundingClientRect(),visible=!$('touchpad').hidden;
-  const layout=visible?movement.getLayout(stage):{split:false,leftEdge:0,rightEdge:0,topY:0};
-  const args=[size.width,size.height,worldZoom,
-   visible?(layout.split?0:Math.round(pad.left-stage.left)):0,
-   visible?(layout.split?layout.topY:Math.round(pad.top-stage.top)):0,
-   visible?(layout.split?Math.max(1,size.width):Math.ceil(pad.width)):0,
-   visible?(layout.split?Math.max(1,size.height-layout.topY):Math.ceil(pad.height)):0];
+  const args=[size.width,size.height,worldZoom,visible?Math.round(pad.left-stage.left):0,visible?Math.round(pad.top-stage.top):0,visible?Math.ceil(pad.width):0,visible?Math.ceil(pad.height):0];
   const signature=['number','number','number','number','number','number','number'];
   if(window.Module.ccall('nc_browser_view','number',signature,args)!==1){setTimeout(scheduleView,100);return;}
-  if(window.Module._nc_browser_touch_layout)window.Module.ccall('nc_browser_touch_layout','number',['number','number','number','number'],[layout.split?1:0,layout.leftEdge,layout.rightEdge,layout.topY]);
   const game=JSON.parse(window.Module.ccall('nc_browser_state','string',[],[])),view=game.viewport;
   if(!view||(!viewInitialized&&!game.players.some(player=>player.cursor))){setTimeout(scheduleView,100);return;}
   viewInitialized=true;
@@ -143,12 +137,13 @@
  function releaseAll(){movement.releaseAll();if(hardwareLeft.size){control(6,false);hardwareLeft.clear();}for(const code of [...pressed])key(code,false);pressed.clear();document.querySelectorAll('#touchpad .active').forEach(button=>button.classList.remove('active'));}
  function tap(code){key(code,true);setTimeout(()=>key(code,false),50);}
  const readTouch=()=>window.Module?._nc_browser_touch?JSON.parse(window.Module.ccall('nc_browser_touch','string',[],[])):null;
- const movement=NeoclonkTouch.movement({pad:$('touchpad'),canvas,input:key,read:readTouch,enabled:()=>ready&&!failed&&!exited,focus:()=>canvas.focus(),changed:scheduleView});
+ const audio=NeoclonkAudio.create({button:$('sound-toggle'),onAfterClick:()=>{if(state.phase==='playing')canvas.focus();}});
+ const movement=NeoclonkTouch.movement({pad:$('touchpad'),input:key,read:readTouch,enabled:()=>ready&&!failed&&!exited,focus:()=>canvas.focus(),changed:scheduleView});
  const bindTouch=movement.bind;
  for(const button of document.querySelectorAll('#touchpad button'))bindTouch(button);
  const coarse=matchMedia('(pointer: coarse)');
  let touchWanted=coarse.matches||query.get('touch')==='1',menuWasPaused=false;
- function showTouch(show){touchWanted=show;$('touchpad').hidden=!ready||state.phase!=='playing'||!show;movement.sync();scheduleView();}
+ function showTouch(show){touchWanted=show;$('touchpad').hidden=!ready||state.phase!=='playing'||!show;scheduleView();}
  coarse.addEventListener('change',()=>showTouch(coarse.matches||query.get('touch')==='1'));
  const touch=NeoclonkTouch.create({pad:$('touchpad'),enabled:()=>ready&&!failed&&!exited&&!window.__planetHost&&!$('touchpad').hidden,
   read:readTouch,
@@ -216,7 +211,7 @@
   const url=planetURL(scenario.id);url.searchParams.set('network','1');frame.src=url;document.body.append(frame);
  }
  async function startGame(save=null,scenario=null,networkSession=null){
-  if(booted){if(ready)resumeGame();return;}const menuScenario=scenario||library.find(savedScenarioMeta[save]?.scenarioId)||library.find(selectedScenarioId);if(menuScenario)window.__scenarioGallery?.select(menuScenario.id);booted=true;selectedSave=save;session=networkSession;phase('loading');$('start').disabled=true;$('play-solo').disabled=true;$('host-room').disabled=true;$('load-save').disabled=true;$('start').textContent='Loading…';setStatus('Preparing scenario…');canvas.focus();
+  if(booted){if(ready)resumeGame();return;}audio.unlock(true);const menuScenario=scenario||library.find(savedScenarioMeta[save]?.scenarioId)||library.find(selectedScenarioId);if(menuScenario)window.__scenarioGallery?.select(menuScenario.id);booted=true;selectedSave=save;session=networkSession;phase('loading');$('start').disabled=true;$('play-solo').disabled=true;$('host-room').disabled=true;$('load-save').disabled=true;$('start').textContent='Loading…';setStatus('Preparing scenario…');canvas.focus();
   try{await library.ready;await savedIndexReady;launchScenario=scenario||library.find(savedScenarioMeta[save]?.scenarioId)||library.get(selectedScenarioId);selectedScenarioId=launchScenario.id;state.scenarioId=launchScenario.id;state.multiplayer=!!session;
    const packs=save?(savedScenarioMeta[save]?.requiredPacks||library.allPacks):launchScenario.requiredPacks;
    stagedPacks=await library.fetchPacks(packs,(done,total)=>setStatus(total?'Preparing original content ('+done+'/'+total+')…':'Loading '+launchScenario.title+'…'));

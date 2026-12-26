@@ -4,8 +4,6 @@
 
 #include <C4Include.h>
 extern int PlanetTouchX,PlanetTouchY,PlanetTouchW,PlanetTouchH;
-extern bool BrowserTouchSplit;
-extern int PlanetTouchLeft,PlanetTouchRight,PlanetTouchTop;
 
 const int C4MN_SymbolSize = 16, C4MN_SymbolSize2 = 10, C4MN_FrameWidth = 2;
 
@@ -557,17 +555,7 @@ void C4Menu::InitLocation(C4Facet &cgoArea) {
   if (Height > cgoArea.Hgt - 2 * C4SymbolSize)
     Y = (cgoArea.Hgt - Height) / 2;
 
-  if(BrowserTouchSplit && !(Alignment&C4MN_Align_Free)) {
-    int left=BoundBy(PlanetTouchLeft,0,cgoArea.Wdt);
-    int right=BoundBy(PlanetTouchRight,left,cgoArea.Wdt);
-    if(right-left>=Width+8) {
-      X=left+(right-left-Width)/2;
-      Y=Max(0,cgoArea.Hgt-Height-C4SymbolBorder);
-    } else {
-      X=Max(0,(cgoArea.Wdt-Width)/2);
-      Y=Max(0,PlanetTouchTop-Height-C4SymbolBorder);
-    }
-  } else if(PlanetTouchW>0&&PlanetTouchH>0 && !(Alignment&C4MN_Align_Free)) {
+  if(PlanetTouchW>0&&PlanetTouchH>0 && !(Alignment&C4MN_Align_Free)) {
     X=Max(0,Min(C4SymbolSize,cgoArea.Wdt-Width));
     if(X+Width>PlanetTouchX && Y+Height>PlanetTouchY)Y=Max(0,PlanetTouchY-Height-C4SymbolBorder);
   }

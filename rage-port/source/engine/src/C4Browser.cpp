@@ -4,10 +4,7 @@
 #include <C4Include.h>
 // Presentation only; updated with the browser touch-pad occlusion.
 bool BrowserTouchControlsVisible = false;
-bool BrowserTouchSplit = false;
-int BrowserTouchLeft = 0, BrowserTouchRight = 0, BrowserTouchTop = 0;
 #include <C4Game.h>
-#include <C4Wrappers.h>
 #include <C4Object.h>
 #include <C4ObjectCom.h>
 #include <C4Player.h>
@@ -105,65 +102,9 @@ EMSCRIPTEN_KEEPALIVE int nc_browser_view(int width,int height,double zoom,int ox
   C4Rect occlusion(ox,oy,ow,oh);
   BrowserRequestedZoom=zoom;
   BrowserTouchControlsVisible = ow>0 && oh>0;
-  if (!BrowserTouchControlsVisible) BrowserTouchSplit = false;
   for(C4Viewport *view=Game.GraphicsSystem.GetFirstViewport();view;view=view->GetNext())
     view->SetBrowserView(static_cast<float>(zoom),occlusion);
   return 1;
-}
-
-EMSCRIPTEN_KEEPALIVE int nc_browser_touch_layout(int split,int leftEdge,int rightEdge,int topY)
-{
-  const bool nextSplit = split != 0;
-  const bool changed = (BrowserTouchSplit != nextSplit) ||
-    (nextSplit && (BrowserTouchLeft != leftEdge || BrowserTouchRight != rightEdge || BrowserTouchTop != topY));
-  BrowserTouchSplit = nextSplit;
-  BrowserTouchLeft = leftEdge;
-  BrowserTouchRight = rightEdge;
-  BrowserTouchTop = topY;
-  if (changed && Game.IsRunning) {
-    for(C4Viewport *view=Game.GraphicsSystem.GetFirstViewport();view;view=view->GetNext())
-      view->SetBrowserView(view->BrowserZoom, view->BrowserOcclusion);
-  }
-  return 1;
-}
-
-namespace {
-bool ControlMethodActive(C4Player *p, C4ScriptHost &script, int32_t *mask, int order)
-{
-  int method = script.GetControlMethod(order, mask[0], mask[1]);
-  return method==C4AUL_ControlMethod_All ||
-         (method==C4AUL_ControlMethod_Classic && !p->ControlStyle) ||
-         (method==C4AUL_ControlMethod_JumpAndRun && p->ControlStyle);
-}
-const char *FirstControlDesc(C4Player *p, C4ScriptHost &script, int32_t *mask, const char *fmt, int baseOrder, bool *found=NULL)
-{
-  for (int variant=0; variant<3; ++variant) {
-    int order = baseOrder + 8*variant;
-    if (!ControlMethodActive(p, script, mask, order)) continue;
-    if (found) *found = true;
-    const char *desc = script.GetControlDesc(fmt, ComOrder(order));
-    if (desc && *desc) return desc;
-    return "";
-  }
-  if (found) *found = false;
-  return NULL;
-}
-void AppendSlotControls(StdStrBuf &out, C4Player *p, C4ScriptHost &script, int32_t *mask, const char *fmt)
-{
-  static const char *names[6] = {"left","right","up","down","throw","dig"};
-  out.Append("{");
-  bool first = true;
-  for (int i=0; i<6; ++i) {
-    bool has = false;
-    const char *desc = FirstControlDesc(p, script, mask, fmt, i, &has);
-    if (!has) continue;
-    if (!first) out.AppendChar(',');
-    first = false;
-    out.AppendFormat("\"%s\":", names[i]);
-    JsonString(out, desc ? desc : "");
-  }
-  out.Append("}");
-}
 }
 
 // Read-only counterpart of DrawCommands' special-key metadata. Using the
@@ -174,110 +115,13 @@ EMSCRIPTEN_KEEPALIVE const char *nc_browser_touch()
   while(p && (!p->LocalControl || p->Eliminated))p=p->Next;
   if(!p){BrowserResult.Copy("null");return BrowserResult.getData();}
   C4Object *o=p->Cursor;
-  const int proc = o ? o->GetProcedure() : -1;
-  C4PhysicalInfo *phys = o ? o->GetPhysical() : NULL;
-  C4Object *firstItem = o ? o->Contents.GetObject() : NULL;
-  const int itemCount = o ? o->Contents.ObjectCount() : 0;
-  bool itemActivatable = false;
-  const char *itemActivateLabel = "";
-  if (firstItem && firstItem->Status && firstItem->Def) {
-    if (ControlMethodActive(p, firstItem->Def->Script, firstItem->Def->Script.ActivationControlMethod, 0)) {
-      itemActivatable = true;
-      const char *d = firstItem->Def->Script.GetControlDesc(PSF_Activate, COM_Dig_D);
-      if (d) itemActivateLabel = d;
-    } else if (firstItem->id == C4ID_Linekit) {
-      itemActivatable = true;
-      itemActivateLabel = "Line";
-    }
-  }
-  bool selfActivatable = false;
-  const char *selfActivateLabel = "";
-  if (o && o->Status && o->Def && ControlMethodActive(p, o->Def->Script, o->Def->Script.ActivationControlMethod, 0)) {
-    selfActivatable = true;
-    const char *d = o->Def->Script.GetControlDesc(PSF_Activate, COM_Dig_D);
-    if (d) selfActivateLabel = d;
-  }
-  C4Object *enterObj = NULL, *buildObj = NULL, *grabObj = NULL, *chopObj = NULL, *lineObj = NULL;
-  if (o && o->Status && !o->Contained) {
-    if (proc == DFA_WALK || proc == DFA_SWIM) {
-      DWORD ocf = OCF_Entrance;
-      C4Object *t = Game.Objects.AtObject(o->x, o->y, ocf, o);
-      if (t && (ocf & OCF_Entrance)) enterObj = t;
-    }
-    if (proc == DFA_WALK) {
-      DWORD ocf = OCF_Construct;
-      C4Object *t = Game.Objects.AtObject(o->x, o->y, ocf, o);
-      if (t && (ocf & OCF_Construct)) buildObj = t;
-      ocf = OCF_Grab;
-      t = Game.Objects.AtObject(o->x, o->y, ocf, o);
-      if (t && (ocf & OCF_Grab)) grabObj = t;
-      if (phys && phys->CanChop) {
-        ocf = OCF_Chop;
-        t = Game.Objects.AtObject(o->x, o->y, ocf, o);
-        if (t && (ocf & OCF_Chop)) chopObj = t;
-      }
-      if (phys && phys->CanConstruct && !firstItem) {
-        ocf = OCF_LineConstruct;
-        t = Game.Objects.AtObject(o->x, o->y, ocf, o);
-        if (t && (ocf & OCF_LineConstruct)) lineObj = t;
-      }
-    }
-  }
   BrowserResult.Format("{\"player\":%d,\"cursor\":%d,\"crewCount\":%d,\"menu\":%s,\"digging\":%s",
     p->Number,o?o->Number:0,p->ActiveCrewCount(),
     (p->Menu.IsActive() || (o && o->Menu && o->Menu->IsActive()))?"true":"false",
-    (proc==DFA_DIG)?"true":"false");
+    (o && o->GetProcedure()==DFA_DIG)?"true":"false");
   C4Viewport *view=Game.GraphicsSystem.GetViewport(p->Number);
-  BrowserResult.AppendFormat(",\"frame\":%d,\"paused\":%s,\"commandDirection\":%d,\"procedure\":%d,\"facing\":%d,\"lastCom\":%d,\"digMaterial\":%s,\"canDig\":%s,\"contained\":%s,\"itemCount\":%d,\"itemName\":",
-    Game.FrameCounter,Game.IsPaused()?"true":"false",o?o->Action.ComDir:0,proc,
-    o?o->Action.Dir:0,p->LastCom,(proc==DFA_DIG && o && o->Action.Data)?"true":"false",
-    (phys && phys->CanDig)?"true":"false",(o && o->Contained)?"true":"false",itemCount);
-  JsonString(BrowserResult, firstItem ? firstItem->GetName() : "");
-  BrowserResult.AppendFormat(",\"itemActivatable\":%s,\"itemActivate\":", itemActivatable?"true":"false");
-  JsonString(BrowserResult, itemActivateLabel);
-  BrowserResult.AppendFormat(",\"selfActivatable\":%s,\"selfActivate\":", selfActivatable?"true":"false");
-  JsonString(BrowserResult, selfActivateLabel);
-  BrowserResult.AppendFormat(",\"canEnter\":%s,\"enterName\":", enterObj?"true":"false");
-  JsonString(BrowserResult, enterObj ? enterObj->GetName() : "");
-  BrowserResult.AppendFormat(",\"canBuild\":%s,\"buildName\":", buildObj?"true":"false");
-  JsonString(BrowserResult, buildObj ? buildObj->GetName() : "");
-  BrowserResult.AppendFormat(",\"canGrab\":%s,\"grabName\":", grabObj?"true":"false");
-  JsonString(BrowserResult, grabObj ? grabObj->GetName() : "");
-  BrowserResult.AppendFormat(",\"canChop\":%s,\"chopName\":", chopObj?"true":"false");
-  JsonString(BrowserResult, chopObj ? chopObj->GetName() : "");
-  BrowserResult.AppendFormat(",\"canLine\":%s,\"push\":", lineObj?"true":"false");
-  if (o && o->Status && proc==DFA_PUSH && o->Action.Target && o->Action.Target->Status && o->Action.Target->Def) {
-    C4Object *tgt = o->Action.Target;
-    DWORD eocf = OCF_Entrance;
-    bool pushEnter = !tgt->Def->NoPushEnter && Game.Objects.AtObject(tgt->x, tgt->y, eocf, tgt) && (eocf & OCF_Entrance);
-    BrowserResult.Append("{\"name\":"); JsonString(BrowserResult, tgt->GetName());
-    BrowserResult.AppendFormat(",\"canPut\":%s,\"canGet\":%s,\"canEnter\":%s,\"controls\":",
-      (firstItem && (tgt->Def->GrabPutGet & C4D_Grab_Put))?"true":"false",
-      (!firstItem && tgt->Contents.ListIDCount(C4D_Get) && (tgt->Def->GrabPutGet & C4D_Grab_Get))?"true":"false",
-      pushEnter?"true":"false");
-    AppendSlotControls(BrowserResult, p, tgt->Def->Script, tgt->Def->Script.ControlMethod, PSF_Control);
-    BrowserResult.Append("}");
-  } else BrowserResult.Append("null");
-  BrowserResult.Append(",\"container\":");
-  if (o && o->Status && o->Contained && o->Contained->Status && o->Contained->Def) {
-    C4Object *c = o->Contained;
-    bool friendlyBase = ValidPlr(c->Base) && !Hostile(o->Owner, c->Base);
-    bool canBuy = friendlyBase && !!(Game.C4S.Game.Realism.BaseFunctionality & BASEFUNC_Buy);
-    bool canSell = friendlyBase && !!(Game.C4S.Game.Realism.BaseFunctionality & BASEFUNC_Sell);
-    bool hasItems = c->Contents.ListIDCount(C4D_Get) > 0;
-    bool downOv = false, leftOv = false, rightOv = false;
-    FirstControlDesc(p, c->Def->Script, c->Def->Script.ContainedControlMethod, PSF_ContainedControl, 3, &downOv);
-    FirstControlDesc(p, c->Def->Script, c->Def->Script.ContainedControlMethod, PSF_ContainedControl, 0, &leftOv);
-    FirstControlDesc(p, c->Def->Script, c->Def->Script.ContainedControlMethod, PSF_ContainedControl, 1, &rightOv);
-    bool downDouble = ControlMethodActive(p, c->Def->Script, c->Def->Script.ContainedControlMethod, 3 + 16);
-    BrowserResult.Append("{\"name\":"); JsonString(BrowserResult, c->GetName());
-    BrowserResult.AppendFormat(",\"canBuy\":%s,\"canSell\":%s,\"hasItems\":%s,\"downOverride\":%s,\"downDouble\":%s,\"leftOverride\":%s,\"rightOverride\":%s,\"controls\":",
-      canBuy?"true":"false", canSell?"true":"false", hasItems?"true":"false",
-      downOv?"true":"false", downDouble?"true":"false", leftOv?"true":"false", rightOv?"true":"false");
-    AppendSlotControls(BrowserResult, p, c->Def->Script, c->Def->Script.ContainedControlMethod, PSF_ContainedControl);
-    BrowserResult.Append("}");
-  } else BrowserResult.Append("null");
-  BrowserResult.AppendFormat(",\"aimValid\":%s,\"aimX\":%.6f,\"aimY\":%.6f,\"extras\":[",
+  BrowserResult.AppendFormat(",\"frame\":%d,\"paused\":%s,\"commandDirection\":%d,\"procedure\":%d,\"aimValid\":%s,\"aimX\":%.6f,\"aimY\":%.6f,\"extras\":[",
+    Game.FrameCounter,Game.IsPaused()?"true":"false",o?o->Action.ComDir:0,o?o->GetProcedure():-1,
     (o && !o->Contained && view)?"true":"false",
     (o && view)?double(view->BrowserScreenX(o->x))/Max(Config.Graphics.ResX,1):0.0,
     (o && view)?double(view->BrowserScreenY(o->y))/Max(Config.Graphics.ResY,1):0.0);
@@ -286,7 +130,8 @@ EMSCRIPTEN_KEEPALIVE const char *nc_browser_touch()
     bool started=false;
     for(int variant=0;variant<3;++variant){
       int order=6+key+8*variant;
-      if(!ControlMethodActive(p,o->Def->Script,o->Def->Script.ControlMethod,order))continue;
+      int method=o->Def->Script.GetControlMethod(order,o->Def->Script.ControlMethod[0],o->Def->Script.ControlMethod[1]);
+      if(!(method==C4AUL_ControlMethod_All || (method==C4AUL_ControlMethod_Classic && !p->ControlStyle) || (method==C4AUL_ControlMethod_JumpAndRun && p->ControlStyle)))continue;
       if(!started){if(comma)BrowserResult.AppendChar(',');comma=true;BrowserResult.AppendFormat("{\"control\":%d,\"variants\":[",10+key);started=true;}else BrowserResult.AppendChar(',');
       BrowserResult.Append("{\"gesture\":");JsonString(BrowserResult,variant==2?"double":variant==1?"single":"press");
       BrowserResult.Append(",\"label\":");JsonString(BrowserResult,o->Def->Script.GetControlDesc(PSF_Control,ComOrder(order)));BrowserResult.AppendChar('}');

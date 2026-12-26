@@ -139,8 +139,8 @@
         "gameOver": false,
         "evaluated": false,
         "scenario": "Worlds.c4f/Goldmine.c4s",
-        "randomHold": 107673529,
-        "randomCount": 648,
+        "randomHold": 164523601,
+        "randomCount": 671,
         "landscape": {
           "width": 800,
           "height": 600,
@@ -149,9 +149,9 @@
           "mapZoom": 10
         },
         "weather": {
-          "wind": 58,
-          "temperature": 19,
-          "season": 37
+          "wind": 95,
+          "temperature": 6,
+          "season": 36
         },
         "materials": [
           {
@@ -169,8 +169,8 @@
           {
             "index": 2,
             "name": "Coal",
-            "pixels": 3855,
-            "effectivePixels": 3855
+            "pixels": 4609,
+            "effectivePixels": 4609
           },
           {
             "index": 3,
@@ -187,8 +187,8 @@
           {
             "index": 5,
             "name": "Earth",
-            "pixels": 200657,
-            "effectivePixels": 200657
+            "pixels": 194614,
+            "effectivePixels": 194614
           },
           {
             "index": 6,
@@ -205,14 +205,14 @@
           {
             "index": 8,
             "name": "Gold",
-            "pixels": 7234,
-            "effectivePixels": 7234
+            "pixels": 4573,
+            "effectivePixels": 4573
           },
           {
             "index": 9,
             "name": "Granite",
-            "pixels": 1253,
-            "effectivePixels": 1253
+            "pixels": 1854,
+            "effectivePixels": 1854
           },
           {
             "index": 10,
@@ -241,8 +241,8 @@
           {
             "index": 14,
             "name": "Rock",
-            "pixels": 21082,
-            "effectivePixels": 21082
+            "pixels": 20357,
+            "effectivePixels": 20357
           },
           {
             "index": 15,
@@ -259,14 +259,14 @@
           {
             "index": 17,
             "name": "Sulphur",
-            "pixels": 3166,
-            "effectivePixels": 3166
+            "pixels": 3213,
+            "effectivePixels": 3213
           },
           {
             "index": 18,
             "name": "Tunnel",
-            "pixels": 53,
-            "effectivePixels": 53
+            "pixels": 135,
+            "effectivePixels": 135
           },
           {
             "index": 19,
@@ -277,11 +277,11 @@
           {
             "index": 20,
             "name": "Water",
-            "pixels": 2417,
-            "effectivePixels": 2417
+            "pixels": 2629,
+            "effectivePixels": 2629
           }
         ],
-        "goldObjects": 15,
+        "goldObjects": 7,
         "objectCount": 152,
         "players": [
           {
@@ -299,11 +299,11 @@
             "cursor": {
               "number": 153,
               "id": "CLNK",
-              "name": "Bran",
-              "x": 319,
-              "y": 274,
-              "fixedX": 20905984,
-              "fixedY": 17956864,
+              "name": "Eric",
+              "x": 545,
+              "y": 314,
+              "fixedX": 35717120,
+              "fixedY": 20578304,
               "vx": 0,
               "vy": 78642,
               "owner": 0,
@@ -357,11 +357,11 @@
               {
                 "number": 153,
                 "id": "CLNK",
-                "name": "Bran",
-                "x": 319,
-                "y": 274,
-                "fixedX": 20905984,
-                "fixedY": 17956864,
+                "name": "Eric",
+                "x": 545,
+                "y": 314,
+                "fixedX": 35717120,
+                "fixedY": 20578304,
                 "vx": 0,
                 "vy": 78642,
                 "owner": 0,
@@ -427,8 +427,8 @@
           "y": 64,
           "width": 390,
           "height": 758,
-          "worldX": 222,
-          "worldY": 169,
+          "worldX": 448,
+          "worldY": 209,
           "worldWidth": 195,
           "worldHeight": 379,
           "zoom": 2,
@@ -598,8 +598,8 @@
         "gameOver": false,
         "evaluated": false,
         "scenario": "Worlds.c4f/Goldmine.c4s",
-        "randomHold": 1537928261,
-        "randomCount": 740,
+        "randomHold": 737623294,
+        "randomCount": 758,
         "landscape": {
           "width": 800,
           "height": 600,
@@ -608,9 +608,9 @@
           "mapZoom": 10
         },
         "weather": {
-          "wind": 58,
-          "temperature": 19,
-          "season": 37
+          "wind": 95,
+          "temperature": 6,
+          "season": 36
         },
         "materials": [
           {
@@ -628,8 +628,8 @@
           {
             "index": 2,
             "name": "Coal",
-            "pixels": 3855,
-            "effectivePixels": 3855
+            "pixels": 4609,
+            "effectivePixels": 4609
           },
           {
             "index": 3,
@@ -646,8 +646,8 @@
           {
             "index": 5,
             "name": "Earth",
-            "pixels": 200657,
-            "effectivePixels": 200657
+            "pixels": 194614,
+            "effectivePixels": 194614
           },
           {
             "index": 6,
@@ -664,14 +664,14 @@
           {
             "index": 8,
             "name": "Gold",
-            "pixels": 7234,
-            "effectivePixels": 7234
+            "pixels": 4573,
+            "effectivePixels": 4573
           },
           {
             "index": 9,
             "name": "Granite",
-            "pixels": 1253,
-            "effectivePixels": 1253
+            "pixels": 1854,
+            "effectivePixels": 1854
           },
           {
             "index": 10,
@@ -700,8 +700,8 @@
           {
             "index": 14,
             "name": "Rock",
-            "pixels": 21082,
-            "effectivePixels": 21082
+            "pixels": 20357,
+            "effectivePixels": 20357
           },
           {
             "index": 15,
@@ -718,14 +718,14 @@
           {
             "index": 17,
             "name": "Sulphur",
-            "pixels": 3166,
-            "effectivePixels": 3166
+            "pixels": 3213,
+            "effectivePixels": 3213
           },
           {
             "index": 18,
             "name": "Tunnel",
-            "pixels": 53,
-            "effectivePixels": 53
+            "pixels": 135,
+            "effectivePixels": 135
           },
           {
             "index": 19,
@@ -736,11 +736,11 @@
           {
             "index": 20,
             "name": "Water",
-            "pixels": 2417,
-            "effectivePixels": 2417
+            "pixels": 2629,
+            "effectivePixels": 2629
           }
         ],
-        "goldObjects": 15,
+        "goldObjects": 7,
         "objectCount": 153,
         "players": [
           {
@@ -758,11 +758,11 @@
             "cursor": {
               "number": 153,
               "id": "CLNK",
-              "name": "Bran",
-              "x": 319,
-              "y": 274,
-              "fixedX": 20905984,
-              "fixedY": 17956864,
+              "name": "Eric",
+              "x": 545,
+              "y": 314,
+              "fixedX": 35717120,
+              "fixedY": 20578304,
               "vx": 0,
               "vy": 91749,
               "owner": 0,
@@ -816,11 +816,11 @@
               {
                 "number": 153,
                 "id": "CLNK",
-                "name": "Bran",
-                "x": 319,
-                "y": 274,
-                "fixedX": 20905984,
-                "fixedY": 17956864,
+                "name": "Eric",
+                "x": 545,
+                "y": 314,
+                "fixedX": 35717120,
+                "fixedY": 20578304,
                 "vx": 0,
                 "vy": 91749,
                 "owner": 0,
@@ -886,8 +886,8 @@
           "y": 64,
           "width": 896,
           "height": 328,
-          "worldX": 139,
-          "worldY": 192,
+          "worldX": 365,
+          "worldY": 232,
           "worldWidth": 448,
           "worldHeight": 164,
           "zoom": 2,
@@ -930,28 +930,6 @@
     "paused": true,
     "commandDirection": 0,
     "procedure": 0,
-    "facing": 0,
-    "lastCom": 0,
-    "digMaterial": false,
-    "canDig": true,
-    "contained": false,
-    "itemCount": 0,
-    "itemName": "",
-    "itemActivatable": false,
-    "itemActivate": "",
-    "selfActivatable": false,
-    "selfActivate": "",
-    "canEnter": true,
-    "enterName": "Wooden cabin",
-    "canBuild": false,
-    "buildName": "",
-    "canGrab": false,
-    "grabName": "",
-    "canChop": false,
-    "chopName": "",
-    "canLine": true,
-    "push": null,
-    "container": null,
     "aimValid": true,
     "aimX": 0.476923,
     "aimY": 0.367299,
@@ -977,38 +955,6 @@
     "paused": true,
     "commandDirection": 0,
     "procedure": 0,
-    "facing": 0,
-    "lastCom": 0,
-    "digMaterial": false,
-    "canDig": true,
-    "contained": true,
-    "itemCount": 0,
-    "itemName": "",
-    "itemActivatable": false,
-    "itemActivate": "",
-    "selfActivatable": false,
-    "selfActivate": "",
-    "canEnter": false,
-    "enterName": "",
-    "canBuild": false,
-    "buildName": "",
-    "canGrab": false,
-    "grabName": "",
-    "canChop": false,
-    "chopName": "",
-    "canLine": false,
-    "push": null,
-    "container": {
-      "name": "Wooden cabin",
-      "canBuy": true,
-      "canSell": true,
-      "hasItems": true,
-      "downOverride": false,
-      "downDouble": false,
-      "leftOverride": false,
-      "rightOverride": false,
-      "controls": {}
-    },
     "aimValid": false,
     "aimX": 0.401786,
     "aimY": 0.550725,

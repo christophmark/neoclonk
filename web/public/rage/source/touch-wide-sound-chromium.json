@@ -1,0 +1,27 @@
+{
+  "browser": "chromium",
+  "engines": [
+    {
+      "engine": "rage",
+      "errors": [],
+      "checks": [
+        "Top-bar Sound button fits cleanly at 360px, 390px, and 844px",
+        "Sound button unlocks suspended mobile AudioContext, mutes, and unmutes",
+        "Wide pad spans full width and ignores gap/map taps",
+        "Wide pad movement and Stop work",
+        "Native menu sits clear above Wide pad and stays directly tappable"
+      ]
+    },
+    {
+      "engine": "planet",
+      "errors": [],
+      "checks": [
+        "Top-bar Sound button fits cleanly at 360px, 390px, and 844px",
+        "Sound button unlocks suspended mobile AudioContext, mutes, and unmutes",
+        "Wide pad spans full width and ignores gap/map taps",
+        "Wide pad movement and Stop work"
+      ]
+    }
+  ],
+  "passed": true
+}
